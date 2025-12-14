@@ -1,4 +1,4 @@
-# Tigray Tutor - ትግራይ ግላዊ ትምህርቲ
+# Tigray Tutor - መምህር ትግራይ
 
 <div align="center">
   <img src="public/preview.png" alt="Tigray Tutor Preview" width="800"/>
@@ -175,6 +175,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 <br><br>
 
-**ንትግራይ ህዝቢ ግላዊ ትምህርቲ ብፍቕሪ ተሰሪሑ**
+**ንህዝቢ ትግራይ ትምህርቲ ብፍቕሪ ተሰሪሑ**
 
 </div>

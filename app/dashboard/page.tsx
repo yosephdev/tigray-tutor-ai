@@ -16,7 +16,7 @@ export default function DashboardPage() {
           <header className="text-center mb-8 flex justify-between items-center">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-2">
-                ትግራይ ግላዊ ትምህርቲ (Tigray Tutor)
+                መምህር ትግራይ (Tigray Tutor)
               </h1>
               <p className="text-gray-600 dark:text-gray-300">
                 AI-powered learning for Tigrinya students

@@ -349,7 +349,7 @@ Report unacceptable behavior to [contact@yoseph.dev](mailto:contact@yoseph.dev).
 
 Your contributions help make quality education accessible to Tigrinya-speaking students worldwide. Every contribution, no matter how small, makes a difference in someone's educational journey.
 
-**ሓገዝኩም ንግላዊ ትምህርቲ ህዝቢ ትግራይ ኣገዳሲ እዩ!**
+**ሓገዝኩም ንትምህርቲ ህዝቢ ትግራይ ኣገዳሲ እዩ!**
 
 ---
 

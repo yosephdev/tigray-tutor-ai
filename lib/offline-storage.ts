@@ -391,7 +391,7 @@ export class OfflineStorage {
     const transaction = this.db!.transaction(["progress"], "readwrite");
     const store = transaction.objectStore("progress");
     const index = store.index("synced");
-    const request = index.getAll(false);
+    const request = index.getAll(IDBKeyRange.only(0));
 
     request.onsuccess = async () => {
       const items = request.result;
@@ -410,7 +410,7 @@ export class OfflineStorage {
     const transaction = this.db!.transaction(["exercises"], "readwrite");
     const store = transaction.objectStore("exercises");
     const index = store.index("synced");
-    const request = index.getAll(false);
+    const request = index.getAll(IDBKeyRange.only(0));
 
     request.onsuccess = async () => {
       const items = request.result;

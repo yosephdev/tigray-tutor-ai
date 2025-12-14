@@ -1,10 +1,10 @@
-'use client';
-import React from 'react';
-import { AuthGuard } from '@/components/auth/AuthGuard';
-import { useAuth } from '@/components/auth/AuthProvider';
-import { Button } from '@/components/ui/button';
-import { TigrayTutorChat } from '@/components/TigrayTutorChat';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
+"use client";
+import React from "react";
+import { AuthGuard } from "@/components/auth/AuthGuard";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { Button } from "@/components/ui/button";
+import { TigrayTutorChat } from "@/components/TigrayTutorChat";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export default function DashboardPage() {
   const { user, signOut } = useAuth();
@@ -16,7 +16,7 @@ export default function DashboardPage() {
           <header className="text-center mb-8 flex justify-between items-center">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-2">
-                ትግራይ ተማሃራይ (Tigray Tutor)
+                ትግራይ ግላዊ ትምህርቲ (Tigray Tutor)
               </h1>
               <p className="text-gray-600 dark:text-gray-300">
                 AI-powered learning for Tigrinya students
@@ -32,7 +32,7 @@ export default function DashboardPage() {
               </Button>
             </div>
           </header>
-          
+
           <TigrayTutorChat />
         </div>
       </div>

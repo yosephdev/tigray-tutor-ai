@@ -2,7 +2,7 @@
 
 ## ✅ What Has Been Implemented
 
-Your Tigray Tutor application now has **comprehensive offline support** with the following features:
+Tigray Tutor application now has **comprehensive offline support** with the following features:
 
 ### 1. Progressive Web App (PWA) Configuration
 

@@ -2,6 +2,10 @@
 
 Thank you for your interest in contributing to Tigray Tutor! We welcome contributions from developers, educators, linguists, and community members who want to help improve education for Tigrinya-speaking students.
 
+## About the Project
+
+Tigray Tutor is an intelligent educational platform that provides personalized tutoring for Tigrinya-speaking students, aligned with the Ethiopian curriculum.
+
 ## 🌟 Ways to Contribute
 
 ### 🔧 Code Contributions
@@ -124,7 +128,7 @@ feat: add voice input support for Tigrinya
 fix: resolve translation accuracy issues
 docs: update API documentation
 style: improve mobile responsiveness
-test: add unit tests for AI client
+test: add unit tests for language model client
 ```
 
 ### Branch Naming

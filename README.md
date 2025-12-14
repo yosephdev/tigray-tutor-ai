@@ -10,32 +10,32 @@
 
 ---
 
-Tigray Tutor is an AI-powered educational platform designed specifically for Tigrinya-speaking students, providing personalized tutoring aligned with the Ethiopian curriculum.
+Tigray Tutor is an intelligent educational platform designed specifically for Tigrinya-speaking students, providing personalized tutoring aligned with the Ethiopian curriculum.
 
 ## 🌐 Live Demo
 
 **🔗 [Try Tigray Tutor Live](https://tigray-tutor-ai.vercel.app)**
 
-*Experience the power of AI-driven education in Tigrinya language!*
+*Experience personalized education in Tigrinya language!*
 
 ## 🌟 Features
 
 ### Core Functionality
 
 - 🗣️ **Primary interface in Tigrinya language** - Native language learning experience
-- 🤖 **AI-powered tutoring system** - Intelligent responses using Google Gemini AI
+- 🤖 **Intelligent tutoring system** - Personalized responses using advanced language models
 - 📚 **Ethiopian curriculum alignment** - Content tailored to local educational standards
 - 📱 **Offline-first capabilities** - Learn even without internet connection
 - 🔄 **Tigrinya-English translation** - Seamless bilingual support
-- 🎤 **Voice interaction support** - Natural conversation with AI tutor
+- 🎤 **Voice interaction support** - Natural conversation with the tutor
 - 📑 **PDF lesson upload and processing** - Upload and analyze educational materials
-- 💬 **Interactive chat functionality** - Real-time AI tutoring conversations
+- 💬 **Interactive chat functionality** - Real-time tutoring conversations
 
 ### Technical Features
 
 - ⚡ **Built with Next.js 14** - Modern, fast, and scalable
 - 🔐 **Firebase authentication & database** - Secure user management
-- 🧠 **Google Gemini AI integration** - Advanced AI capabilities
+- 🧠 **Google Gemini integration** - Advanced language model capabilities
 - 📱 **Responsive design** - Works perfectly on all devices
 - 🌐 **Low-bandwidth optimized** - Accessible in areas with poor connectivity
 - 🌙 **Dark/light mode support** - Comfortable viewing in any environment
@@ -61,7 +61,7 @@ Tigray Tutor is an AI-powered educational platform designed specifically for Tig
 
 - **Frontend**: Next.js 14, TypeScript
 - **Authentication & Database**: Firebase Authentication, Firestore, Firebase Storage
-- **AI Integration**: Google Gemini API
+- **Language Model**: Google Gemini API
 - **Styling**: Tailwind CSS, DaisyUI
 - **UI Components**: Radix UI
 - **Charts**: Recharts
@@ -75,11 +75,11 @@ Tigray Tutor is an AI-powered educational platform designed specifically for Tig
 - Progress tracking with automatic sync when online
 - Automatic content updates when connection is restored
 
-## 💡 AI Model Information
+## 💡 Model Information
 
-Currently using **Google Gemini Flash** model for AI responses.
+Currently using **Google Gemini Flash** model for intelligent responses.
 
-> **Note**: If financial conditions allow, I plan to upgrade to unlimited Gemini Pro models for enhanced AI capabilities, faster responses, and better educational content generation. Your support and contributions can help make this possible!
+> **Note**: If financial conditions allow, I plan to upgrade to unlimited Gemini Pro models for enhanced capabilities, faster responses, and better educational content generation. Your support and contributions can help make this possible!
 
 ## 🚀 Getting Started
 
@@ -154,16 +154,16 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - **Tigray Educational Community** - For inspiration and feedback
-- **Google Gemini AI** - For providing advanced AI capabilities
+- **Google Gemini** - For providing advanced language model capabilities
 - **Open Source Community** - For the amazing tools and libraries
 - **Beta Testers** - For valuable feedback and bug reports
 
 ## 📊 Project Status
 
 - ✅ **Core Features**: Implemented and working
-- ✅ **AI Integration**: Google Gemini API integrated
+- ✅ **Language Model Integration**: Google Gemini API integrated
 - ✅ **Responsive Design**: Mobile and desktop optimized
-- 🔄 **Offline Support**: In development
+- ✅ **Offline Support**: Fully implemented with PWA
 - 🔄 **Voice Features**: Planned for next release
 - 🔄 **Mobile App**: Future roadmap
 

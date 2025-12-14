@@ -2,7 +2,7 @@
 
 ## 🎉 Summary
 
-Your Tigray Tutor application now has **production-ready offline functionality** - not just basic, but advanced PWA features!
+Tigray Tutor application now has **production-ready offline functionality** - not just basic, but advanced PWA features!
 
 ## What Was Implemented
 

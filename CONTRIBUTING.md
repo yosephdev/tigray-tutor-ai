@@ -100,9 +100,9 @@ Tigray Tutor is an intelligent educational platform that provides personalized t
 
 ```typescript
 // components/ExampleComponent.tsx
-'use client';
-import React from 'react';
-import { ComponentProps } from '@/types';
+"use client";
+import React from "react";
+import { ComponentProps } from "@/types";
 
 interface ExampleComponentProps {
   title: string;
@@ -177,18 +177,18 @@ When adding Tigrinya text:
 // Good: Bilingual support
 const messages = {
   welcome: {
-    ti: 'እንቋዕ ብደሓን መጻእኩም',
-    en: 'Welcome'
-  }
+    ti: "እንቋዕ ብደሓን መጻእኩም",
+    en: "Welcome",
+  },
 };
 
 // Better: Context-aware translations
 const educationalTerms = {
   mathematics: {
-    ti: 'ሒሳብ',
-    en: 'Mathematics',
-    context: 'school_subject'
-  }
+    ti: "ሒሳብ",
+    en: "Mathematics",
+    context: "school_subject",
+  },
 };
 ```
 
@@ -208,6 +208,7 @@ const educationalTerms = {
 Clear description of the bug
 
 **Steps to Reproduce**
+
 1. Go to...
 2. Click on...
 3. See error
@@ -219,6 +220,7 @@ What should happen
 If applicable
 
 **Environment**
+
 - OS: [e.g., Windows 10]
 - Browser: [e.g., Chrome 91]
 - Device: [e.g., iPhone 12]
@@ -351,4 +353,4 @@ Your contributions help make quality education accessible to Tigrinya-speaking s
 
 ---
 
-*Built with ❤️ for the Tigray educational community*
+_Built with ❤️ for the Tigray educational community_

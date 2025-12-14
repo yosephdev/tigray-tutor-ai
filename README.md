@@ -2,10 +2,11 @@
 
 <div align="center">
   <img src="public/preview.png" alt="Tigray Tutor Preview" width="800"/>
-  
-  [![Live Demo](https://img.shields.io/badge/🚀-Live%20Demo-blue?style=for-the-badge)](https://tigray-tutor-ai.vercel.app)
-  [![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/yosephdev/tigray-tutor-ai)
-  [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+
+[![Live Demo](https://img.shields.io/badge/🚀-Live%20Demo-blue?style=for-the-badge)](https://tigray-tutor-ai.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/yosephdev/tigray-tutor-ai)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+
 </div>
 
 ---
@@ -16,7 +17,7 @@ Tigray Tutor is an intelligent educational platform designed specifically for Ti
 
 **🔗 [Try Tigray Tutor Live](https://tigray-tutor-ai.vercel.app)**
 
-*Experience personalized education in Tigrinya language!*
+_Experience personalized education in Tigrinya language!_
 
 ## 🌟 Features
 
@@ -171,8 +172,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 <div align="center">
   <strong>Built with ❤️ for the Tigray educational community</strong>
-  
-  <br><br>
-  
-  **ንትግራይ ህዝቢ ትምህርቲ ብፍቕሪ ተሰሪሑ**
+
+<br><br>
+
+**ንትግራይ ህዝቢ ትምህርቲ ብፍቕሪ ተሰሪሑ**
+
 </div>

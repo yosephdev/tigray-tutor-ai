@@ -1,14 +1,17 @@
+
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { BookOpen, Brain, Globe, Users, Zap, Shield } from 'lucide-react';
+import { BookOpen, Brain, Globe, Users, Zap, Shield, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { useTranslations } from 'next-intl';
 
 export function LandingPage() {
   const { user } = useAuth();
+  const t = useTranslations('landingPage');
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
@@ -18,22 +21,22 @@ export function LandingPage() {
           <div className="flex items-center space-x-2">
             <BookOpen className="h-8 w-8 text-primary" />
             <span className="text-2xl font-bold text-gray-800 dark:text-white">
-              Tigray Tutor
+              {t('title')}
             </span>
           </div>
           <div className="flex items-center space-x-4">
             <ThemeToggle />
             {user ? (
               <Link href="/dashboard">
-                <Button>Go to Dashboard</Button>
+                <Button>{t('continueLearning')}</Button>
               </Link>
             ) : (
               <>
                 <Link href="/auth/signin">
-                  <Button variant="outline">Sign In</Button>
+                  <Button variant="outline">{t('signIn')}</Button>
                 </Link>
                 <Link href="/auth/signup">
-                  <Button>Get Started</Button>
+                  <Button>{t('getStarted')}</Button>
                 </Link>
               </>
             )}
@@ -44,32 +47,31 @@ export function LandingPage() {
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-20 text-center">
         <h1 className="text-5xl md:text-6xl font-bold text-gray-800 dark:text-white mb-6">
-          ትግራይ ተማሃራይ
+          {t('subtitle')}
         </h1>
         <h2 className="text-3xl md:text-4xl font-semibold text-gray-700 dark:text-gray-200 mb-8">
-          Tigray Tutor
+          {t('title')}
         </h2>
         <p className="text-xl text-gray-600 dark:text-gray-300 mb-12 max-w-3xl mx-auto">
-          AI-powered educational platform designed specifically for Tigrinya-speaking students, 
-          providing personalized tutoring aligned with the Ethiopian curriculum.
+          {t('description')}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           {user ? (
             <Link href="/dashboard">
               <Button size="lg" className="text-lg px-8 py-4">
-                Continue Learning
+                {t('continueLearning')}
               </Button>
             </Link>
           ) : (
             <>
               <Link href="/auth/signup">
                 <Button size="lg" className="text-lg px-8 py-4">
-                  Start Learning Free
+                  {t('startLearningFree')}
                 </Button>
               </Link>
               <Link href="/auth/signin">
                 <Button variant="outline" size="lg" className="text-lg px-8 py-4">
-                  Sign In
+                  {t('signIn')}
                 </Button>
               </Link>
             </>
@@ -80,17 +82,17 @@ export function LandingPage() {
       {/* Features Section */}
       <section className="container mx-auto px-4 py-20">
         <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 dark:text-white mb-16">
-          Why Choose Tigray Tutor?
+          {t('whyChoose')}
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           <Card className="card-hover">
             <CardHeader>
               <Globe className="h-12 w-12 text-primary mb-4" />
-              <CardTitle>Tigrinya-First Interface</CardTitle>
+              <CardTitle>{t('features.tigrinyaFirst.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Primary interface in Tigrinya language with seamless English translation support.
+                {t('features.tigrinyaFirst.description')}
               </CardDescription>
             </CardContent>
           </Card>
@@ -98,11 +100,11 @@ export function LandingPage() {
           <Card className="card-hover">
             <CardHeader>
               <Brain className="h-12 w-12 text-primary mb-4" />
-              <CardTitle>AI-Powered Tutoring</CardTitle>
+              <CardTitle>{t('features.aiPowered.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Advanced AI provides personalized learning experiences tailored to each student.
+                {t('features.aiPowered.description')}
               </CardDescription>
             </CardContent>
           </Card>
@@ -110,11 +112,11 @@ export function LandingPage() {
           <Card className="card-hover">
             <CardHeader>
               <BookOpen className="h-12 w-12 text-primary mb-4" />
-              <CardTitle>Ethiopian Curriculum</CardTitle>
+              <CardTitle>{t('features.ethiopianCurriculum.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Aligned with Ethiopian educational standards and curriculum requirements.
+                {t('features.ethiopianCurriculum.description')}
               </CardDescription>
             </CardContent>
           </Card>
@@ -122,11 +124,11 @@ export function LandingPage() {
           <Card className="card-hover">
             <CardHeader>
               <Zap className="h-12 w-12 text-primary mb-4" />
-              <CardTitle>Offline-First</CardTitle>
+              <CardTitle>{t('features.offlineFirst.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Works offline with low-bandwidth optimization for reliable access anywhere.
+                {t('features.offlineFirst.description')}
               </CardDescription>
             </CardContent>
           </Card>
@@ -134,11 +136,11 @@ export function LandingPage() {
           <Card className="card-hover">
             <CardHeader>
               <Users className="h-12 w-12 text-primary mb-4" />
-              <CardTitle>Interactive Learning</CardTitle>
+              <CardTitle>{t('features.interactiveLearning.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Voice interaction, PDF lesson uploads, and interactive chat functionality.
+                {t('features.interactiveLearning.description')}
               </CardDescription>
             </CardContent>
           </Card>
@@ -146,11 +148,23 @@ export function LandingPage() {
           <Card className="card-hover">
             <CardHeader>
               <Shield className="h-12 w-12 text-primary mb-4" />
-              <CardTitle>Secure & Private</CardTitle>
+              <CardTitle>{t('features.securePrivate.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Your learning data is protected with enterprise-grade security and privacy.
+                {t('features.securePrivate.description')}
+              </CardDescription>
+            </CardContent>
+          </Card>
+
+          <Card className="card-hover">
+            <CardHeader>
+              <Trophy className="h-12 w-12 text-primary mb-4" />
+              <CardTitle>{t('features.gamification.title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>
+                {t('features.gamification.description')}
               </CardDescription>
             </CardContent>
           </Card>
@@ -161,15 +175,15 @@ export function LandingPage() {
       <section className="container mx-auto px-4 py-20 text-center">
         <div className="bg-primary/10 rounded-2xl p-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-6">
-            Ready to Transform Your Learning?
+            {t('cta.title')}
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-            Join thousands of Tigrinya students already learning with AI-powered tutoring.
+            {t('cta.description')}
           </p>
           {!user && (
             <Link href="/auth/signup">
               <Button size="lg" className="text-lg px-8 py-4">
-                Get Started Today
+                {t('cta.getStarted')}
               </Button>
             </Link>
           )}
@@ -183,48 +197,48 @@ export function LandingPage() {
             <div>
               <div className="flex items-center space-x-2 mb-4">
                 <BookOpen className="h-6 w-6" />
-                <span className="text-xl font-bold">Tigray Tutor</span>
+                <span className="text-xl font-bold">{t('title')}</span>
               </div>
               <p className="text-gray-300">
-                AI-powered learning for Tigrinya students, built with ❤️ for the Tigray educational community.
+                {t('footer.description')}
               </p>
             </div>
             
             <div>
-              <h3 className="font-semibold mb-4">Features</h3>
+              <h3 className="font-semibold mb-4">{t('footer.features')}</h3>
               <ul className="space-y-2 text-gray-300">
-                <li>AI Tutoring</li>
-                <li>Tigrinya Translation</li>
-                <li>Voice Interaction</li>
-                <li>PDF Processing</li>
-                <li>Offline Learning</li>
+                <li>{t('footer.aiTutoring')}</li>
+                <li>{t('footer.tigrinyaTranslation')}</li>
+                <li>{t('footer.voiceInteraction')}</li>
+                <li>{t('footer.pdfProcessing')}</li>
+                <li>{t('footer.offlineLearning')}</li>
               </ul>
             </div>
             
             <div>
-              <h3 className="font-semibold mb-4">Support</h3>
+              <h3 className="font-semibold mb-4">{t('footer.support')}</h3>
               <ul className="space-y-2 text-gray-300">
-                <li>Help Center</li>
-                <li>Documentation</li>
-                <li>Community</li>
-                <li>Contact Us</li>
+                <li>{t('footer.helpCenter')}</li>
+                <li>{t('footer.documentation')}</li>
+                <li>{t('footer.community')}</li>
+                <li>{t('footer.contactUs')}</li>
               </ul>
             </div>
             
             <div>
-              <h3 className="font-semibold mb-4">Connect</h3>
+              <h3 className="font-semibold mb-4">{t('footer.connect')}</h3>
               <ul className="space-y-2 text-gray-300">
-                <li>GitHub</li>
-                <li>Twitter</li>
-                <li>LinkedIn</li>
-                <li>Email</li>
+                <li>{t('footer.github')}</li>
+                <li>{t('footer.twitter')}</li>
+                <li>{t('footer.linkedin')}</li>
+                <li>{t('footer.email')}</li>
               </ul>
             </div>
           </div>
           
           <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-            <p>&copy; 2025 Tigray Tutor. Built for the Tigray educational community.</p>
-            <p className="mt-2">Contact: <a href="mailto:contact@yoseph.dev" className="text-primary hover:underline">contact@yoseph.dev</a></p>
+            <p>{t('footer.copyright')}</p>
+            <p className="mt-2">{t('footer.contact')}<a href="mailto:contact@yoseph.dev" className="text-primary hover:underline">contact@yoseph.dev</a></p>
           </div>
         </div>
       </footer>

@@ -115,6 +115,17 @@ export function TigrayTutorChat() {
       if (!response.ok) {
         throw new Error(data.error || `Server error: ${response.status}`);
       }
+
+      // Award points for successful interaction (fire and forget)
+      if (user) {
+        fetch('/api/user/points', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ userId: user.uid }),
+        });
+      }
       
       const aiMessage: Message = {
         id: Date.now().toString() + '-ai',

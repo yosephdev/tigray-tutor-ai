@@ -1,17 +1,15 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import createMiddleware from 'next-intl/middleware';
 
-export async function middleware(req: NextRequest) {
-  // Add CORS headers
-  const response = NextResponse.next();
-  response.headers.set('Access-Control-Allow-Origin', '*');
-  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
-  
-  // Rate limiting per user
-  const userId = req.headers.get('x-user-id');
-  if (userId) {
-    // Implement user-based rate limiting
-  }
-  
-  return response;
-}
+export default createMiddleware({
+  // A list of all locales that are supported
+  locales: ['en', 'ti'],
+
+  // If this locale is matched, pathnames work without a prefix (e.g. `/`)
+  defaultLocale: 'en'
+});
+
+export const config = {
+  // Skip all paths that should not be internationalized. This includes public
+  // files and assets, as well as API routes.
+  matcher: ['/((?!api|_next|.*\\..*).*)']
+};

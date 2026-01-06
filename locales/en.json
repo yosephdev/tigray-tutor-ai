@@ -1,0 +1,68 @@
+{
+  "landingPage": {
+    "title": "Tigray Tutor AI",
+    "subtitle": "AI-Powered Education for Tigrinya-Speaking Students",
+    "description": "An AI-powered educational platform designed for Tigrinya-speaking students, providing personalized tutoring aligned with the Ethiopian curriculum.",
+    "getStarted": "Get Started",
+    "signIn": "Sign In",
+    "continueLearning": "Go to Dashboard",
+    "startLearningFree": "Start Learning for Free",
+    "whyChoose": "Why Choose Tigray Tutor AI?",
+    "cta": {
+      "title": "Ready to Revolutionize Your Learning?",
+      "description": "Join Tigray Tutor today and experience the future of education in Tigrinya. Sign up now and start your personalized learning journey.",
+      "getStarted": "Sign Up for Free"
+    },
+    "features": {
+      "tigrinyaFirst": {
+        "title": "Tigrinya-First Interface",
+        "description": "A complete learning experience in your native language, designed for a more natural and effective education."
+      },
+      "aiPowered": {
+        "title": "AI-Powered Tutoring",
+        "description": "Leverage the power of Google Gemini for intelligent, real-time responses and personalized learning paths."
+      },
+      "ethiopianCurriculum": {
+        "title": "Ethiopian Curriculum Alignment",
+        "description": "Our content is tailored to local educational standards, ensuring relevance and preparing you for success."
+      },
+      "offlineFirst": {
+        "title": "Offline-First Capability",
+        "description": "Learn anytime, anywhere, even without a stable internet connection. Your progress syncs automatically."
+      },
+      "interactiveLearning": {
+        "title": "Interactive Learning",
+        "description": "Engage with the AI tutor through dynamic chat, voice commands (coming soon), and interactive exercises."
+      },
+       "securePrivate": {
+        "title": "Secure & Private",
+        "description": "Your educational data is personal and secure. We are committed to protecting your privacy."
+      },
+      "gamification": {
+        "title": "Gamified Learning",
+        "description": "Earn points, climb leaderboards, and stay motivated with our new gamification features."
+      }
+    },
+    "footer": {
+      "description": "AI-powered education for the Tigray community.",
+      "features": "Features",
+      "aiTutoring": "AI Tutoring",
+      "tigrinyaTranslation": "Tigrinya Translation",
+      "voiceInteraction": "Voice Interaction",
+      "pdfProcessing": "PDF Processing",
+      "offlineLearning": "Offline Learning",
+      "support": "Support",
+      "helpCenter": "Help Center",
+      "documentation": "Documentation",
+      "community": "Community",
+      "contactUs": "Contact Us",
+      "connect": "Connect",
+      "github": "GitHub",
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "email": "Email",
+      "copyright": "© 2024 Tigray Tutor AI. All Rights Reserved.",
+      "contact": "For inquiries, contact: "
+    }
+  }
+}

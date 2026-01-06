@@ -17,7 +17,7 @@ export class VoiceInput {
         this.recognition = new SpeechRecognition();
         this.recognition.continuous = false;
         this.recognition.interimResults = false;
-        this.recognition.lang = 'ti-ET'; // Tigrinya (Ethiopia)
+        this.recognition.lang = 'ti-ET'; // Tigrinya
       } else {
         console.warn('Speech recognition not supported in this browser');
       }

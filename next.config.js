@@ -6,6 +6,8 @@ const withPWA = require('next-pwa')({
   },
 })
 
-module.exports = withPWA({
+const withNextIntl = require('next-intl/plugin')('./i18n.ts');
+
+module.exports = withNextIntl(withPWA({
   // next.js config
-})
+}));

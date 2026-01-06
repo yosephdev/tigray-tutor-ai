@@ -15,7 +15,7 @@ export async function GET() {
     console.log('Testing Gemini API with key:', apiKey.substring(0, 10) + '...');
     
     const genAI = new GoogleGenerativeAI(apiKey);
-    const modelsToTest = ['gemini-1.5-flash', 'gemini-1.5-pro'];
+    const modelsToTest = ['gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash-latest'];
     const results: any = {};
     
     for (const modelName of modelsToTest) {

@@ -182,8 +182,19 @@ const nextConfig = {
 
   // Image optimization
   images: {
-    domains: ["your-domain.com"],
+    domains: [
+      "tutor.ternafit.org",
+      "ternafit.org",
+      "firebasestorage.googleapis.com",
+    ],
     formats: ["image/webp", "image/avif"],
+  },
+
+  // Environment-based configuration
+  env: {
+    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL || "https://tutor.ternafit.org",
+    NEXT_PUBLIC_APP_NAME: "Tigray Tutor AI",
+    NEXT_PUBLIC_ORG_NAME: "Ternafit",
   },
 };
 

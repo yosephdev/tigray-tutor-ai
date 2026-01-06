@@ -4,7 +4,7 @@ Thank you for your interest in contributing to Tigray Tutor! We welcome contribu
 
 ## About the Project
 
-Tigray Tutor is an intelligent educational platform that provides personalized tutoring for Tigrinya-speaking students, aligned with the Ethiopian curriculum.
+Tigray Tutor is an intelligent educational platform that provides personalized tutoring for Tigrinya-speaking students, aligned with the Tigray regional curriculum.
 
 ## 🌟 Ways to Contribute
 
@@ -169,7 +169,7 @@ When adding Tigrinya text:
 1. **Use proper Ge'ez script**: ሰላም not selam
 2. **Provide English translations**: For accessibility
 3. **Cultural context**: Ensure content is culturally appropriate
-4. **Educational alignment**: Match Ethiopian curriculum standards
+4. **Educational alignment**: Match Tigray curriculum standards
 
 ### Translation Guidelines
 

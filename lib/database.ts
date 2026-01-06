@@ -1,8 +1,12 @@
-import { db } from './firebase';
+import { db, isFirebaseConfigured } from './firebase';
 import { doc, setDoc, getDoc, updateDoc } from 'firebase/firestore';
 
 class DatabaseService {
   async saveUserProgress(userId: string, lessonId: string, progress: number) {
+    if (!db) {
+      console.warn('Database not configured, skipping save');
+      return;
+    }
     try {
       const progressRef = doc(db, 'progress', `${userId}_${lessonId}`);
       await setDoc(progressRef, {
@@ -17,6 +21,9 @@ class DatabaseService {
   }
 
   async getUserProgress(userId: string, lessonId: string) {
+    if (!db) {
+      return null;
+    }
     try {
       const progressRef = doc(db, 'progress', `${userId}_${lessonId}`);
       const progressSnap = await getDoc(progressRef);
@@ -32,6 +39,10 @@ class DatabaseService {
   }
 
   async saveUserProfile(userId: string, profile: any) {
+    if (!db) {
+      console.warn('Database not configured, skipping save');
+      return;
+    }
     try {
       const userRef = doc(db, 'users', userId);
       await setDoc(userRef, {
@@ -41,6 +52,10 @@ class DatabaseService {
     } catch (error) {
       console.error('Error saving profile:', error);
     }
+  }
+
+  get isConfigured(): boolean {
+    return isFirebaseConfigured;
   }
 }
 

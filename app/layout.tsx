@@ -1,29 +1,31 @@
 import React from "react";
+import type { Metadata, Viewport } from "next";
 import "@/app/globals.css";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 
-export const metadata = {
-  title: "Tigray Tutor - AI-Powered Learning Platform",
-  description:
-    "AI-powered learning platform for Tigrinya students. Offline-ready, curriculum-aligned education.",
-  manifest: "/manifest.json",
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#1f2937" },
   ],
+};
+
+export const metadata: Metadata = {
+  title: "Tigray Tutor - AI-Powered Learning Platform",
+  description:
+    "AI-powered learning platform for Tigrinya students. Offline-ready, curriculum-aligned education.",
+  manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
     title: "Tigray Tutor",
-  },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
-    userScalable: true,
   },
   icons: {
     icon: [

@@ -9,7 +9,7 @@
 import { useOffline, useServiceWorker } from "@/hooks/useOffline";
 import { Wifi, WifiOff, RefreshCw, Download, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function OfflineIndicator() {
   const {
@@ -22,6 +22,16 @@ export function OfflineIndicator() {
   } = useOffline();
   const { updateAvailable, updateServiceWorker } = useServiceWorker();
   const [showDetails, setShowDetails] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Don't render anything until mounted to avoid hydration mismatch
+  if (!mounted) {
+    return null;
+  }
 
   const formatBytes = (bytes: number) => {
     if (bytes === 0) return "0 Bytes";

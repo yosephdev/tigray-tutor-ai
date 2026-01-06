@@ -33,13 +33,19 @@ interface UseOfflineReturn extends OfflineState {
 }
 
 export function useOffline(): UseOfflineReturn {
+  // Always start with consistent values for SSR
   const [state, setState] = useState<OfflineState>({
-    isOnline: typeof navigator !== "undefined" ? navigator.onLine : true,
+    isOnline: true,
     isSyncing: false,
     lastSyncTime: null,
     pendingItems: 0,
     storageUsage: { usage: 0, quota: 0, percentage: 0 },
   });
+
+  // Set actual online status after mount
+  useEffect(() => {
+    setState((prev) => ({ ...prev, isOnline: navigator.onLine }));
+  }, []);
 
   // Handle online/offline events
   useEffect(() => {

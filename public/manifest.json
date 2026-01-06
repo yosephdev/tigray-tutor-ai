@@ -1,8 +1,9 @@
 {
-  "name": "Tigray Tutor - AI Learning Platform",
+  "name": "Tigray Tutor AI - Ternafit Learning Platform",
   "short_name": "Tigray Tutor",
-  "description": "AI-powered learning platform for Tigrinya students. Offline-ready, curriculum-aligned education.",
+  "description": "AI-powered learning platform for Tigrinya students by Ternafit. Offline-ready, curriculum-aligned education for Tigray.",
   "start_url": "/",
+  "id": "/",
   "display": "standalone",
   "background_color": "#1f2937",
   "theme_color": "#6366f1",

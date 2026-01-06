@@ -26,11 +26,13 @@ import {
   Mail,
   ArrowRight,
   PlayCircle,
+  GraduationCap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import Footer from "@/components/Footer";
+import { siteConfig } from "@/config/site";
 import {
   Card,
   CardHeader,
@@ -194,33 +196,51 @@ export default function LandingPage() {
 
       <div className="min-h-screen bg-white dark:bg-gray-900">
         {/* Header Navigation */}
-        <header className="sticky top-0 z-20 bg-white/70 dark:bg-gray-900/70 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+        <header className="sticky top-0 z-30 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
           <div className="container mx-auto px-4 py-4">
             <nav className="flex justify-between items-center">
               <Link
                 href="/"
-                className="flex items-center space-x-2"
+                className="flex items-center space-x-2 hover:opacity-80 transition"
                 aria-label="Home"
               >
-                <BookOpen className="h-7 w-7 text-indigo-600 dark:text-indigo-400" />
+                <GraduationCap className="h-8 w-8 text-indigo-600 dark:text-indigo-400" />
                 <span className="text-xl font-bold text-gray-900 dark:text-white">
-                  Tigray Tutor
+                  {siteConfig.name}
                 </span>
               </Link>
+
+              {/* Desktop Navigation */}
+              <div className="hidden md:flex items-center space-x-6">
+                <Link 
+                  href="/demo" 
+                  className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition font-medium"
+                >
+                  Demo
+                </Link>
+                <Link 
+                  href="/lessons" 
+                  className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition font-medium"
+                >
+                  Lessons
+                </Link>
+              </div>
 
               <div className="flex items-center space-x-3">
                 <ThemeToggle />
                 {user ? (
                   <Link href="/dashboard">
-                    <Button>Dashboard</Button>
+                    <Button className="bg-indigo-600 hover:bg-indigo-700">Dashboard</Button>
                   </Link>
                 ) : (
                   <>
-                    <Link href="/auth/signin">
-                      <Button variant="ghost">Sign In</Button>
+                    <Link href="/auth/signin" className="hidden sm:block">
+                      <Button variant="ghost" className="font-medium">Sign In</Button>
                     </Link>
                     <Link href="/auth/signup">
-                      <Button>Get Started</Button>
+                      <Button className="bg-indigo-600 hover:bg-indigo-700 font-medium">
+                        Get Started Free
+                      </Button>
                     </Link>
                   </>
                 )}
@@ -233,7 +253,7 @@ export default function LandingPage() {
         <section className="container mx-auto px-4 pt-24 pb-16 grid md:grid-cols-2 gap-8 items-center">
           <AnimateOnScroll>
             <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 dark:text-white leading-tight">
-              Master the Ethiopian curriculum
+              Master the Tigray curriculum
               <span className="text-indigo-600 dark:text-indigo-400 typing">
                 {" "}
                 in Tigrinya
@@ -380,7 +400,7 @@ export default function LandingPage() {
               },
               {
                 icon: <BookOpen className="h-8 w-8 text-indigo-600" />,
-                title: "Ethiopian curriculum",
+                title: "Tigray curriculum",
                 desc: "Aligned to Ministry of Education standards.",
               },
               {

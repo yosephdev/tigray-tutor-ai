@@ -1,180 +1,182 @@
-# Tigray Tutor - መምህር ትግራይ
+# Tigray Tutor AI – መምህር ትግራይ
 
 <div align="center">
-  <img src="public/preview.png" alt="Tigray Tutor Preview" width="800"/>
 
-[![Live Demo](https://img.shields.io/badge/🚀-Live%20Demo-blue?style=for-the-badge)](https://tigray-tutor-ai.vercel.app)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/yosephdev/tigray-tutor-ai)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth-orange?style=for-the-badge&logo=firebase)](https://firebase.google.com/)
+
+**A Ternafit Project**
 
 </div>
 
 ---
 
-Tigray Tutor is an intelligent educational platform designed specifically for Tigrinya-speaking students, providing personalized tutoring aligned with the Ethiopian curriculum.
+Tigray Tutor AI is an **early-stage** AI-powered educational platform designed to support Tigrinya-speaking learners using conversational tutoring aligned with the Tigray regional curriculum.
 
-## 🌐 Live Demo
+The project focuses on **language-accessible learning**, **diaspora education**, and future expansion into offline-first and teacher-led tools.
 
-**🔗 [Try Tigray Tutor Live](https://tigray-tutor-ai.vercel.app)**
+🌐 **Planned Deployment:** `tutor.ternafit.org`  
+🏛 **Platform Owner:** Ternafit
 
-_Experience personalized education in Tigrinya language!_
+---
 
-## 🌟 Features
+## 🎯 Project Purpose
 
-### Core Functionality
+Many Tigrinya-speaking students lack access to learning tools in their mother tongue. Tigray Tutor AI aims to:
 
-- 🗣️ **Primary interface in Tigrinya language** - Native language learning experience
-- 🤖 **Intelligent tutoring system** - Personalized responses using advanced language models
-- 📚 **Ethiopian curriculum alignment** - Content tailored to local educational standards
-- 📱 **Offline-first capabilities** - Learn even without internet connection
-- 🔄 **Tigrinya-English translation** - Seamless bilingual support
-- 🎤 **Voice interaction support** - Natural conversation with the tutor
-- 📑 **PDF lesson upload and processing** - Upload and analyze educational materials
-- 💬 **Interactive chat functionality** - Real-time tutoring conversations
+- **Support students** with AI-assisted explanations in Tigrinya
+- **Preserve and strengthen** Tigrinya language use in education
+- **Provide a foundation** for teacher-supported digital learning in Tigray and the diaspora
 
-### Technical Features
+---
 
-- ⚡ **Built with Next.js 14** - Modern, fast, and scalable
-- 🔐 **Firebase authentication & database** - Secure user management
-- 🧠 **Google Gemini integration** - Advanced language model capabilities
-- 📱 **Responsive design** - Works perfectly on all devices
-- 🌐 **Low-bandwidth optimized** - Accessible in areas with poor connectivity
-- 🌙 **Dark/light mode support** - Comfortable viewing in any environment
+## ✅ Current Features (Implemented)
 
-## 🎯 Target Users
+### Core
+- 💬 **AI-powered chat tutor** using Google Gemini
+- 🗣 **Tigrinya-first interaction** (with optional English support)
+- 🔐 **User authentication** (Firebase-based)
+- 📱 **Responsive web interface** (mobile + desktop)
+- 🌙 **Dark / light mode**
+- ⚡ **Built with Next.js 14** (App Router)
 
-- **Primary Users**: Tigrinya-speaking students in Ethiopia and Eritrea
-- **Secondary Users**: Teachers and educational institutions in Tigray region
-- **Global Users**: Tigrinya diaspora communities worldwide
+### Technical
+- Firebase Authentication & Firestore
+- Google Gemini API (Flash model)
+- Tailwind CSS UI
+- Deployed on Vercel (development)
 
-## 📱 UI/UX Features
+---
 
-- Clean, intuitive interface designed for students
-- Easy navigation between subjects and lessons
-- Progress tracking dashboard with visual analytics
-- Interactive exercises section with immediate feedback
-- Culturally relevant design elements and content
-- Mobile-responsive layouts for smartphone learning
-- Offline content access for uninterrupted learning
-- Dark/light mode toggle for comfortable studying
+## 🚧 Features in Development / Planned
 
-## 🛠️ Tech Stack
+These are **not fully implemented yet**, but part of the roadmap:
 
-- **Frontend**: Next.js 14, TypeScript
-- **Authentication & Database**: Firebase Authentication, Firestore, Firebase Storage
-- **Language Model**: Google Gemini API
-- **Styling**: Tailwind CSS, DaisyUI
-- **UI Components**: Radix UI
-- **Charts**: Recharts
-- **Date Handling**: date-fns
-- **Deployment**: Vercel
+| Feature | Status |
+|---------|--------|
+| 📚 Structured lessons by subject & grade | In Progress |
+| 📄 PDF lesson upload and AI-assisted explanations | Planned |
+| 📊 Student progress tracking | Planned |
+| 👩‍🏫 Teacher/Admin dashboard | In Progress |
+| 📦 Offline-first / PWA support | Planned |
+| 🎤 Voice input/output (Tigrinya) | Planned |
+| 👨‍👩‍👧 Parent / teacher monitoring tools | Future |
 
-## 🔄 Offline Functionality
+---
 
-- Lesson content caching for offline access
-- Offline exercise completion and sync
-- Progress tracking with automatic sync when online
-- Automatic content updates when connection is restored
+## 👥 Target Users
 
-## 💡 Model Information
+- **Primary:** Tigrinya-speaking students (Grades 5–12)
+- **Secondary:** Teachers and community educators
+- **Tertiary:** Tigrinya diaspora families (EU, US, Middle East)
 
-Currently using **Google Gemini Flash** model for intelligent responses.
+---
 
-> **Note**: If financial conditions allow, I plan to upgrade to unlimited Gemini Pro models for enhanced capabilities, faster responses, and better educational content generation. Your support and contributions can help make this possible!
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Frontend | Next.js 14, TypeScript |
+| Auth & DB | Firebase (Auth, Firestore) |
+| AI | Google Gemini API |
+| Styling | Tailwind CSS |
+| Hosting | Vercel |
+| Planned | PWA, offline caching, role-based access |
+
+---
+
+## 🧭 Project Status
+
+| Phase | Status |
+|-------|--------|
+| 🟢 Proof-of-concept | Complete |
+| 🟡 MVP restructuring | In progress |
+| 🔴 Teacher tools & offline support | Planned |
+
+> This project is under active development and is open to **collaboration**, **funding**, and **institutional support**.
+
+---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-
-- Node.js 18+ installed
+- Node.js 18+
+- Firebase project
 - Google Gemini API key
-- Firebase project setup
-- Upstash Redis for caching
 
 ### Installation
 
-1. **Clone the repository**
+```bash
+# Clone the repository
+git clone https://github.com/yosephdev/tigray-tutor-ai.git
+cd tigray-tutor-ai
 
-   ```bash
-   git clone https://github.com/yosephdev/tigray-tutor-ai.git
-   cd tigray-tutor-ai
-   ```
+# Install dependencies
+npm install
 
-2. **Install dependencies**
+# Set up environment variables
+cp .env.example .env.local
+# Fill in your API keys
 
-   ```bash
-   npm install
-   ```
+# Run development server
+npm run dev
+```
 
-3. **Set up environment variables**
+### Environment Variables
 
-   ```bash
-   cp .env.example .env.local
-   # Add your API keys and configuration
-   ```
+See `.env.example` for required variables:
+- `NEXT_PUBLIC_FIREBASE_*` - Firebase client config
+- `FIREBASE_*` - Firebase admin SDK
+- `GOOGLE_GEMINI_API_KEY` - Gemini API key
 
-4. **Run the development server**
+---
 
-   ```bash
-   npm run dev
-   ```
+## 📁 Project Structure
 
-5. **Open [http://localhost:3000](http://localhost:3000)** in your browser
+```
+app/
+├── (app)/           # Student pages (protected)
+├── admin/           # Admin dashboard
+├── teacher/         # Teacher dashboard
+├── auth/            # Authentication
+└── api/             # API routes
 
-## 📈 Future Enhancements
+lib/
+├── firebase/        # Firebase services
+├── firestore/       # Data models & operations
+└── ai/              # Gemini integration
+```
 
-- [ ] Advanced voice recognition with Tigrinya speech-to-text
-- [ ] Peer-to-peer learning features and study groups
-- [ ] Video lesson support with Tigrinya subtitles
-- [ ] Parent/teacher dashboard for progress monitoring
-- [ ] Advanced performance analytics and insights
-- [ ] Content creation tools for teachers
-- [ ] Mobile app for iOS and Android
-- [ ] Integration with Ethiopian Ministry of Education curriculum
-- [ ] Gamification features and achievement system
+---
 
-## 🤝 Contributing
+## 🤝 Ownership & Governance
 
-We welcome contributions from the community! Please read our [Contributing Guidelines](CONTRIBUTING.md) for details on:
+Tigray Tutor AI is developed and maintained under **Ternafit**, a community-oriented initiative focused on:
+- Education
+- Digital inclusion
+- Cultural preservation
 
-- Code of conduct
-- Development process
-- How to submit pull requests
-- Issue reporting guidelines
-- Community standards
+---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License - see [LICENSE](LICENSE)
 
-## 📞 Support & Contact
+---
 
-- **Email**: [contact@yoseph.dev](mailto:contact@yoseph.dev)
-- **GitHub Issues**: [Report bugs or request features](https://github.com/yosephdev/tigray-tutor-ai/issues)
+## 📞 Contact
 
-## 🙏 Acknowledgments
-
-- **Tigray Educational Community** - For inspiration and feedback
-- **Google Gemini** - For providing advanced language model capabilities
-- **Open Source Community** - For the amazing tools and libraries
-- **Beta Testers** - For valuable feedback and bug reports
-
-## 📊 Project Status
-
-- ✅ **Core Features**: Implemented and working
-- ✅ **Language Model Integration**: Google Gemini API integrated
-- ✅ **Responsive Design**: Mobile and desktop optimized
-- ✅ **Offline Support**: Fully implemented with PWA
-- 🔄 **Voice Features**: Planned for next release
-- 🔄 **Mobile App**: Future roadmap
+- **Project:** [Tigray Tutor AI](https://tutor.ternafit.org)
+- **Organization:** [Ternafit](https://ternafit.org)
+- **Support:** support@ternafit.org
 
 ---
 
 <div align="center">
-  <strong>Built with ❤️ for the Tigray educational community</strong>
-
-<br><br>
 
 **ንህዝቢ ትግራይ ትምህርቲ ብፍቕሪ ተሰሪሑ**
+
+Built with ❤️ for the Tigray educational community
 
 </div>

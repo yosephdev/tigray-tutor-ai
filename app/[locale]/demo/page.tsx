@@ -6,7 +6,6 @@ import {
   Send,
   Mic,
   Paperclip,
-  BookOpen,
   X,
   ArrowLeft,
   Upload,

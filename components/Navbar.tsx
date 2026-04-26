@@ -17,24 +17,26 @@ import { useTheme } from "next-themes";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { siteConfig } from "@/config/site";
 
+// ─── Nav items ─────────────────────────────────────────────────────────────────
 const NAV_LINKS = [
-  { label: "Home", labelTi: "መእተዊ", href: "/" },
+  { label: "Home",    labelTi: "መእተዊ",  href: "/" },
   { label: "Lessons", labelTi: "ትምህርቲ", href: "/lessons" },
-  { label: "Demo", labelTi: "ፈተና", href: "/demo" },
+  { label: "Demo",    labelTi: "ፈተና",   href: "/demo" },
 ];
 
-const AUTH_LINKS = [
+const AUTH_NAV = [
   { label: "Dashboard", labelTi: "ዳሽቦርድ", href: "/dashboard" },
 ];
 
 type Lang = "en" | "ti";
-type ThemeMode = "light" | "dark" | "system";
 
+// ─── Theme cycler ──────────────────────────────────────────────────────────────
 function ThemeCycler() {
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  if (!mounted) return <div className="h-9 w-9" />;
+
+  if (!mounted) return <div className="h-9 w-9" aria-hidden />;
 
   const cycle = () => {
     if (theme === "system") setTheme("light");
@@ -42,93 +44,89 @@ function ThemeCycler() {
     else setTheme("system");
   };
 
-  const Icon =
-    theme === "system" ? Monitor : resolvedTheme === "dark" ? Moon : Sun;
+  const label =
+    theme === "system" ? "System theme" : resolvedTheme === "dark" ? "Dark theme" : "Light theme";
+
+  const Icon = theme === "system" ? Monitor : resolvedTheme === "dark" ? Moon : Sun;
 
   return (
     <button
       onClick={cycle}
       className="h-9 w-9 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-      aria-label="Toggle theme"
+      aria-label={`Toggle theme (currently ${label})`}
     >
-      <Icon className="h-4.5 w-4.5 h-[18px] w-[18px]" />
+      <Icon className="h-[18px] w-[18px]" />
     </button>
   );
 }
 
-function LanguageSwitcher({
-  lang,
-  setLang,
-}: {
-  lang: Lang;
-  setLang: (l: Lang) => void;
-}) {
+// ─── Language switcher ─────────────────────────────────────────────────────────
+function LanguageSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node))
-        setOpen(false);
+    const close = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
   }, []);
+
+  const options: { value: Lang; label: string }[] = [
+    { value: "en", label: "English" },
+    { value: "ti", label: "ትግርኛ (Tigrinya)" },
+  ];
 
   return (
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 h-9 px-3 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Select language"
+        className="flex items-center gap-1.5 h-9 px-3 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
       >
         <Globe className="h-4 w-4" />
         <span>{lang === "en" ? "EN" : "ትግ"}</span>
-        <ChevronDown className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`} />
+        <ChevronDown
+          className={`h-3 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
       </button>
 
       {open && (
-        <div
+        <ul
           role="listbox"
-          className="absolute right-0 mt-1 w-40 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-xl z-50 py-1 overflow-hidden"
+          aria-label="Language options"
+          className="absolute right-0 mt-1.5 w-44 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-xl z-50 py-1 overflow-hidden"
         >
-          {(
-            [
-              { value: "en", label: "English" },
-              { value: "ti", label: "ትግርኛ (Tigrinya)" },
-            ] as { value: Lang; label: string }[]
-          ).map((opt) => (
-            <button
-              key={opt.value}
-              role="option"
-              aria-selected={lang === opt.value}
-              onClick={() => {
-                setLang(opt.value);
-                setOpen(false);
-              }}
-              className={`w-full text-left px-4 py-2.5 text-sm transition ${
-                lang === opt.value
-                  ? "text-indigo-600 dark:text-indigo-400 font-semibold bg-indigo-50 dark:bg-indigo-900/30"
-                  : "text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-              }`}
-            >
-              {opt.label}
-            </button>
+          {options.map((opt) => (
+            <li key={opt.value} role="option" aria-selected={lang === opt.value}>
+              <button
+                onClick={() => { setLang(opt.value); setOpen(false); }}
+                className={`w-full text-left px-4 py-2.5 text-sm transition ${
+                  lang === opt.value
+                    ? "text-indigo-600 dark:text-indigo-400 font-semibold bg-indigo-50 dark:bg-indigo-900/30"
+                    : "text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+                }`}
+              >
+                {opt.label}
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );
 }
 
+// ─── Main Navbar ───────────────────────────────────────────────────────────────
 export default function Navbar() {
-  const pathname = usePathname();
-  const { user } = useAuth();
+  const pathname   = usePathname();
+  const { user }   = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [lang, setLang] = useState<Lang>("en");
+  const [scrolled,   setScrolled]   = useState(false);
+  const [lang,       setLang]       = useState<Lang>("en");
 
   // Persist language preference
   useEffect(() => {
@@ -141,6 +139,7 @@ export default function Navbar() {
     localStorage.setItem("tt-lang", l);
   };
 
+  // Scroll shadow
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", handler, { passive: true });
@@ -148,66 +147,72 @@ export default function Navbar() {
   }, []);
 
   // Close mobile menu on route change
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+  useEffect(() => { setMobileOpen(false); }, [pathname]);
+
+  // ── Active link check (locale-aware) ──
+  // next-intl prefixes paths: /en/lessons, /ti/demo, etc.
+  // Strip the leading locale segment before comparing.
+  const stripLocale = (p: string) =>
+    p.replace(/^\/(en|ti)(\/|$)/, "/").replace(/\/$/, "") || "/";
+
+  const normalised = stripLocale(pathname);
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/" || pathname === "/en" || pathname === "/ti";
-    return pathname.startsWith(href);
+    if (href === "/") return normalised === "/";
+    return normalised === href || normalised.startsWith(href + "/");
   };
 
-  const links = [...NAV_LINKS, ...(user ? AUTH_LINKS : [])];
+  const links = [...NAV_LINKS, ...(user ? AUTH_NAV : [])];
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled
+          scrolled || mobileOpen
             ? "bg-white/90 dark:bg-gray-950/90 backdrop-blur-md shadow-sm border-b border-gray-100 dark:border-gray-800"
             : "bg-transparent"
         }`}
       >
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
+
             {/* Logo */}
             <Link
               href="/"
-              className="flex items-center gap-2 font-bold text-gray-900 dark:text-white hover:opacity-80 transition"
-              aria-label={siteConfig.name}
+              className="flex items-center gap-2 group"
+              aria-label={siteConfig.name + " home"}
             >
-              <GraduationCap className="h-7 w-7 text-indigo-600 dark:text-indigo-400 flex-shrink-0" />
-              <span className="text-lg hidden sm:block">{siteConfig.shortName}</span>
+              <GraduationCap className="h-7 w-7 text-indigo-600 dark:text-indigo-400 flex-shrink-0 group-hover:scale-105 transition-transform" />
+              <span className="font-bold text-lg text-gray-900 dark:text-white hidden sm:block">
+                {siteConfig.shortName}
+              </span>
             </Link>
 
-            {/* Desktop nav */}
-            <nav
-              className="hidden md:flex items-center gap-1"
-              aria-label="Main navigation"
-            >
+            {/* Desktop nav links */}
+            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
               {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition ${
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive(link.href)
                       ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30"
                       : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
                   }`}
-                  aria-current={isActive(link.href) ? "page" : undefined}
                 >
                   {lang === "ti" ? link.labelTi : link.label}
                 </Link>
               ))}
             </nav>
 
-            {/* Right controls */}
+            {/* Right side controls */}
             <div className="flex items-center gap-1.5">
               <ThemeCycler />
               <LanguageSwitcher lang={lang} setLang={handleSetLang} />
 
-              {/* Auth CTAs – desktop */}
-              <div className="hidden md:flex items-center gap-2 ml-2">
+              {/* Auth CTAs – desktop only */}
+              <div className="hidden md:flex items-center gap-2 ml-1">
                 {user ? (
                   <Link
                     href="/dashboard"
@@ -225,7 +230,7 @@ export default function Navbar() {
                     </Link>
                     <Link
                       href="/auth/signup"
-                      className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition"
+                      className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm shadow-indigo-200 dark:shadow-none"
                     >
                       {lang === "ti" ? "ጀምር" : "Get Started"}
                     </Link>
@@ -233,13 +238,13 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* Hamburger */}
+              {/* Hamburger – mobile only */}
               <button
                 onClick={() => setMobileOpen((o) => !o)}
-                className="md:hidden h-9 w-9 flex items-center justify-center rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={mobileOpen}
-                aria-controls="mobile-menu"
+                aria-controls="mobile-nav"
+                className="md:hidden h-9 w-9 flex items-center justify-center rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
               >
                 {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -248,9 +253,10 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile menu */}
+      {/* ── Mobile drawer ── */}
       <div
-        id="mobile-menu"
+        id="mobile-nav"
+        aria-hidden={!mobileOpen}
         className={`fixed inset-0 z-30 md:hidden transition-all duration-300 ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
@@ -262,40 +268,42 @@ export default function Navbar() {
           aria-hidden
         />
 
-        {/* Panel */}
+        {/* Slide-in panel */}
         <nav
-          className={`absolute top-0 right-0 h-full w-72 bg-white dark:bg-gray-900 shadow-2xl flex flex-col transition-transform duration-300 ${
+          aria-label="Mobile navigation"
+          className={`absolute top-0 right-0 h-full w-72 bg-white dark:bg-gray-900 shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
-          aria-label="Mobile navigation"
         >
-          {/* Header */}
-          <div className="flex items-center justify-between px-5 h-16 border-b border-gray-100 dark:border-gray-800">
+          {/* Panel header */}
+          <div className="flex items-center justify-between px-5 h-16 border-b border-gray-100 dark:border-gray-800 flex-shrink-0">
             <div className="flex items-center gap-2">
-              <GraduationCap className="h-6 w-6 text-indigo-600" />
-              <span className="font-bold text-gray-900 dark:text-white">{siteConfig.shortName}</span>
+              <GraduationCap className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+              <span className="font-bold text-gray-900 dark:text-white text-sm">
+                {siteConfig.shortName}
+              </span>
             </div>
             <button
               onClick={() => setMobileOpen(false)}
-              className="h-8 w-8 rounded-lg flex items-center justify-center text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
               aria-label="Close menu"
+              className="h-8 w-8 rounded-lg flex items-center justify-center text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Links */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1">
+          <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center px-4 py-3 rounded-xl text-sm font-medium transition ${
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                   isActive(link.href)
                     ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30"
                     : "text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800"
                 }`}
-                aria-current={isActive(link.href) ? "page" : undefined}
               >
                 {lang === "ti" ? link.labelTi : link.label}
               </Link>
@@ -303,11 +311,11 @@ export default function Navbar() {
           </div>
 
           {/* Auth CTA */}
-          <div className="px-4 py-5 border-t border-gray-100 dark:border-gray-800 space-y-2">
+          <div className="px-4 py-5 border-t border-gray-100 dark:border-gray-800 space-y-2 flex-shrink-0">
             {user ? (
               <Link
                 href="/dashboard"
-                className="block w-full text-center px-4 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
+                className="block w-full text-center px-4 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition text-sm"
               >
                 {lang === "ti" ? "ዳሽቦርድ" : "Dashboard"}
               </Link>
@@ -315,13 +323,13 @@ export default function Navbar() {
               <>
                 <Link
                   href="/auth/signup"
-                  className="block w-full text-center px-4 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
+                  className="block w-full text-center px-4 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition text-sm"
                 >
                   {lang === "ti" ? "ጀምር" : "Get Started"}
                 </Link>
                 <Link
                   href="/auth/signin"
-                  className="block w-full text-center px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition"
+                  className="block w-full text-center px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition text-sm"
                 >
                   {lang === "ti" ? "እቶ" : "Sign In"}
                 </Link>
@@ -331,8 +339,8 @@ export default function Navbar() {
         </nav>
       </div>
 
-      {/* Spacer so content doesn't sit under fixed header */}
-      <div className="h-16" aria-hidden />
+      {/* Fixed header spacer — ensures content below isn't hidden under the bar */}
+      <div className="h-16" aria-hidden="true" />
     </>
   );
 }

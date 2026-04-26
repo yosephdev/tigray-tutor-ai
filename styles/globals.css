@@ -1,3 +1,300 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   CSS Custom Properties – Light & Dark palette
+   ═══════════════════════════════════════════════════════════ */
+@layer base {
+  :root {
+    /* Radix / shadcn token surface */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 238 92% 62%;       /* indigo-600 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 263 85% 64%;        /* violet-500 */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 238 92% 62%;
+
+    --radius: 0.75rem;
+
+    /* Brand palette */
+    --brand-50:  238 100% 97%;
+    --brand-100: 238 100% 93%;
+    --brand-500: 238 84%  67%;
+    --brand-600: 238 92%  62%;   /* primary */
+    --brand-700: 238 100% 55%;
+  }
+
+  .dark {
+    --background: 222 47% 5%;    /* near-black with slight blue */
+    --foreground: 213 31% 91%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 238 100% 70%;
+    --primary-foreground: 222 47% 5%;
+
+    --secondary: 222 47% 14%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 222 47% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 263 75% 68%;
+    --accent-foreground: 222 47% 5%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 213 31% 91%;
+
+    --border: 222 47% 16%;
+    --input: 222 47% 16%;
+    --ring: 238 100% 70%;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Base resets
+   ═══════════════════════════════════════════════════════════ */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Better focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+
+  /* Smooth dark mode transition */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 150ms;
+    transition-timing-function: ease;
+  }
+
+  /* But NOT layout properties (avoids janky reflow transitions) */
+  [data-no-transition] * {
+    transition: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Component utilities
+   ═══════════════════════════════════════════════════════════ */
+@layer components {
+
+  /* Gradient text utility */
+  .text-gradient {
+    @apply bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent;
+  }
+  .dark .text-gradient {
+    @apply from-indigo-400 to-violet-400;
+  }
+
+  /* Primary CTA button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 rounded-xl
+           bg-indigo-600 hover:bg-indigo-700
+           text-white font-semibold text-sm
+           shadow-md shadow-indigo-200 dark:shadow-none
+           transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-indigo-500 focus-visible:ring-offset-2;
+  }
+
+  /* Secondary / outline CTA */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 rounded-xl
+           border border-gray-200 dark:border-gray-700
+           bg-white dark:bg-gray-900
+           text-gray-700 dark:text-gray-200
+           font-semibold text-sm
+           hover:bg-gray-50 dark:hover:bg-gray-800
+           transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-indigo-500 focus-visible:ring-offset-2;
+  }
+
+  /* Section badge pill */
+  .section-badge {
+    @apply inline-block text-xs font-bold uppercase tracking-widest
+           text-indigo-600 dark:text-indigo-400
+           bg-indigo-50 dark:bg-indigo-900/40
+           px-3 py-1 rounded-full mb-3;
+  }
+
+  /* Section heading */
+  .section-title {
+    @apply text-3xl md:text-4xl font-extrabold
+           text-gray-900 dark:text-white mb-3;
+  }
+
+  /* Section sub-heading */
+  .section-sub {
+    @apply text-gray-500 dark:text-gray-400 max-w-xl mx-auto leading-relaxed;
+  }
+
+  /* Card base */
+  .card-base {
+    @apply rounded-2xl border border-gray-100 dark:border-gray-800
+           bg-white dark:bg-gray-900
+           shadow-sm;
+  }
+
+  /* Input base */
+  .input-base {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm
+           border border-gray-200 dark:border-gray-700
+           bg-gray-50 dark:bg-gray-800
+           text-gray-900 dark:text-white
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-indigo-500
+           transition;
+  }
+
+  /* Chat bubble – user */
+  .chat-bubble-user {
+    @apply bg-indigo-600 text-white rounded-2xl rounded-br-none px-4 py-3 text-sm;
+  }
+
+  /* Chat bubble – AI */
+  .chat-bubble-ai {
+    @apply bg-white dark:bg-gray-800
+           border border-gray-100 dark:border-gray-700
+           text-gray-800 dark:text-gray-100
+           rounded-2xl rounded-bl-none px-4 py-3 text-sm;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Animations & Keyframes
+   ═══════════════════════════════════════════════════════════ */
+@layer utilities {
+
+  /* Fade in */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease both;
+  }
+
+  /* Slide up */
+  .animate-slide-up {
+    animation: slideUp 0.5s ease both;
+  }
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+
+  /* Pulse glow */
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  /* Float */
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* Typing dots – used in TypingIndicator */
+  .animate-bounce-dot {
+    animation: bounceDot 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0px 0 rgba(99,102,241,0); }
+  50%       { box-shadow: 0 0 20px 6px rgba(99,102,241,0.25); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes bounceDot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%            { transform: translateY(-6px); }
+}
+
+/* Tailwind already ships shimmer, accordion-down/up, marquee etc.
+   from tailwindcss-animate — we just add the above extras */
+
+/* ═══════════════════════════════════════════════════════════
+   Scrollbar polish (WebKit browsers)
+   ═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-200 dark:bg-gray-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-300 dark:bg-gray-600;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Print
+   ═══════════════════════════════════════════════════════════ */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+}

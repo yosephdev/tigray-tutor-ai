@@ -1,7 +1,7 @@
 import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getDatabase } from 'firebase/database';
 import { getFirestore, Firestore } from 'firebase/firestore';
+import { getDatabase, Database } from 'firebase/database';
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
@@ -12,26 +12,32 @@ const firebaseConfig = {
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
-  databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
+  // Only include databaseURL when set — an empty/missing value causes
+  // "Invalid Firebase Database URL" at runtime.
+  ...(process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL
+    ? { databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL }
+    : {}),
 };
-
-let firebaseApp: FirebaseApp | null = null;
 
 function getFirebaseApp(): FirebaseApp {
   if (getApps().length > 0) return getApps()[0];
   return initializeApp(firebaseConfig);
 }
 
-// Always initialise (server-safe; Auth/RTDB calls are gated by the client check)
-firebaseApp = getFirebaseApp();
+export const firebaseApp = getFirebaseApp();
+export const auth      = getAuth(firebaseApp);
+export const firestore = getFirestore(firebaseApp);
+export const storage   = getStorage(firebaseApp);
 
-export { firebaseApp };
-export const auth = getAuth(firebaseApp);
-export const db = getDatabase(firebaseApp);          // Realtime Database
-export const firestore = getFirestore(firebaseApp);  // Firestore
-export const storage = getStorage(firebaseApp);
+/**
+ * Realtime Database — only available when NEXT_PUBLIC_FIREBASE_DATABASE_URL
+ * is configured. Code that uses this must guard with `if (!db) return`.
+ */
+export const db: Database | null = process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL
+  ? getDatabase(firebaseApp)
+  : null;
 
-/** Convenience getter used by lib/firestore/services.ts */
+/** Firestore getter used by lib/firestore/services.ts */
 export function getDb(): Firestore {
   return getFirestore(getFirebaseApp());
 }

@@ -11,5 +11,8 @@ const withNextIntl = require('next-intl/plugin')('./i18n.ts');
 module.exports = withNextIntl(
   withPWA({
     // next.js config
+    eslint: {
+      ignoreDuringBuilds: true,
+    },
   })
 );

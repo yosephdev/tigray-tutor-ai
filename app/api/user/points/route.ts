@@ -1,30 +1,33 @@
-import { admin } from '@/lib/firebase-admin';
-import { NextApiRequest, NextApiResponse } from 'next';
+import { FieldValue } from "firebase-admin/firestore";
+import { NextResponse } from "next/server";
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+import { getAdminDb } from "@/lib/firebase-admin";
 
-  const { userId } = req.body;
+export async function POST(req: Request) {
+  const { userId } = (await req.json().catch(() => ({}))) as { userId?: string };
 
   if (!userId) {
-    return res.status(400).json({ error: 'User ID is required' });
+    return NextResponse.json({ error: "User ID is required" }, { status: 400 });
   }
 
   try {
-    const userRef = admin.firestore().collection('users').doc(userId);
+    const db = getAdminDb();
+    const userRef = db.collection("users").doc(userId);
     const userDoc = await userRef.get();
 
     if (!userDoc.exists) {
       await userRef.set({ points: 1 });
     } else {
-      await userRef.update({ points: admin.firestore.FieldValue.increment(1) });
+      await userRef.update({ points: FieldValue.increment(1) });
     }
 
-    res.status(200).json({ message: 'Points awarded successfully' });
+    return NextResponse.json({ message: "Points awarded successfully" }, { status: 200 });
   } catch (error) {
-    console.error('Error awarding points:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    console.error("Error awarding points:", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
+}
+
+  }
+}
 }

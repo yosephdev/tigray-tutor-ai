@@ -1,5 +1,5 @@
 import React from "react";
-import "@/app/globals.css";
+import "@/styles/globals.css";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -27,4 +27,6 @@ export default function AdminLayout({
       </AuthProvider>
     </ThemeProvider>
   );
+}
+
 }

@@ -8,9 +8,11 @@ import {getMessages, setRequestLocale} from 'next-intl/server';
 
 export default async function LocaleLayout({
   children,
+  auth,
   params
 }: {
   children: React.ReactNode;
+  auth: React.ReactNode;
   params: {locale: string};
 }) {
   setRequestLocale(params.locale);

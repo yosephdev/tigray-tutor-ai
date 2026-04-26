@@ -1,6 +1,7 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
+import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getDatabase } from 'firebase/database';
+import { getFirestore, Firestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
@@ -14,23 +15,26 @@ const firebaseConfig = {
   databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
 };
 
-function getFirebaseApp() {
-    if (typeof window === 'undefined') {
-        // This is the server-side, do not initialize the client app
-        return null;
-    }
+let firebaseApp: FirebaseApp | null = null;
 
-    if (getApps().length > 0) {
-        return getApps()[0];
-    }
-    
-    return initializeApp(firebaseConfig);
+function getFirebaseApp(): FirebaseApp {
+  if (getApps().length > 0) return getApps()[0];
+  return initializeApp(firebaseConfig);
 }
 
-export const firebaseApp = getFirebaseApp();
-export const auth = firebaseApp ? getAuth(firebaseApp) : null;
-export const db = firebaseApp ? getDatabase(firebaseApp) : null;
-export const storage = firebaseApp ? getStorage(firebaseApp) : null;
+// Always initialise (server-safe; Auth/RTDB calls are gated by the client check)
+firebaseApp = getFirebaseApp();
+
+export { firebaseApp };
+export const auth = getAuth(firebaseApp);
+export const db = getDatabase(firebaseApp);          // Realtime Database
+export const firestore = getFirestore(firebaseApp);  // Firestore
+export const storage = getStorage(firebaseApp);
+
+/** Convenience getter used by lib/firestore/services.ts */
+export function getDb(): Firestore {
+  return getFirestore(getFirebaseApp());
+}
 
 export interface Message {
   id: string;

@@ -107,9 +107,9 @@ function AccountLinks() {
   return user ? (
     <>
       <li><Link href="/dashboard" className="hover:text-white transition">My Dashboard</Link></li>
-      <li><Link href="/profile"   className="hover:text-white transition">Profile</Link></li>
-      <li><Link href="/settings"  className="hover:text-white transition">Settings</Link></li>
-      <li><Link href="/saved"     className="hover:text-white transition">Saved Items</Link></li>
+      <li><Link href="/settings"  className="hover:text-white transition">Profile &amp; Settings</Link></li>
+      <li><Link href="/lessons"   className="hover:text-white transition">My Lessons</Link></li>
+      <li><Link href="/demo"      className="hover:text-white transition">AI Tutor Chat</Link></li>
     </>
   ) : (
     <>
@@ -186,8 +186,8 @@ export default function Footer() {
               { label: "Dashboard",    href: "/dashboard" },
               { label: "Lessons",      href: "/lessons" },
               { label: "AI Tutor Chat",href: "/demo" },
-              { label: "Exercises",    href: "/exercises" },
-              { label: "Progress",     href: "/progress" },
+              { label: "Exercises",    href: "/lessons" },
+              { label: "Progress",     href: "/dashboard" },
             ].map(({ label, href }) => (
               <li key={href}>
                 <Link href={href} className="hover:text-white transition">

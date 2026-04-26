@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/auth/AuthProvider';
-import { db } from '@/lib/firebase';
+import { firestore } from '@/lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
 
 export function DashboardPage() {
@@ -11,7 +11,7 @@ export function DashboardPage() {
   useEffect(() => {
     if (user) {
       const fetchPoints = async () => {
-        const userDocRef = doc(db, 'users', user.uid);
+        const userDocRef = doc(firestore, 'users', user.uid);
         const userDoc = await getDoc(userDocRef);
         if (userDoc.exists()) {
           setPoints(userDoc.data().points || 0);

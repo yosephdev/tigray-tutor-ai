@@ -48,7 +48,7 @@ export default function ProgressTracker({
     (clamped === 100
       ? "#22c55e"   // green-500
       : clamped >= 60
-      ? "#6366f1"   // indigo-500
+      ? "#6366f1"   // emerald-500
       : clamped >= 30
       ? "#f59e0b"   // amber-500
       : "#d1d5db"); // gray-300

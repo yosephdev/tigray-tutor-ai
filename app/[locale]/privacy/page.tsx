@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { GraduationCap, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
               className="flex items-center space-x-2"
               aria-label="Home"
             >
-              <GraduationCap className="h-7 w-7 text-indigo-600 dark:text-indigo-400" />
+              <GraduationCap className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
               <span className="text-xl font-bold text-gray-900 dark:text-white">
                 {siteConfig.name}
               </span>
@@ -203,8 +203,8 @@ export default function PrivacyPolicyPage() {
               <p className="text-gray-700 dark:text-gray-300">
                 <strong>{siteConfig.name}</strong><br />
                 {siteConfig.organization}<br />
-                Email: <a href={`mailto:${siteConfig.supportEmail}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">{siteConfig.supportEmail}</a><br />
-                Website: <a href={siteConfig.url} className="text-indigo-600 dark:text-indigo-400 hover:underline">{siteConfig.url}</a>
+                Email: <a href={`mailto:${siteConfig.supportEmail}`} className="text-emerald-600 dark:text-emerald-400 hover:underline">{siteConfig.supportEmail}</a><br />
+                Website: <a href={siteConfig.url} className="text-emerald-600 dark:text-emerald-400 hover:underline">{siteConfig.url}</a>
               </p>
             </div>
           </section>

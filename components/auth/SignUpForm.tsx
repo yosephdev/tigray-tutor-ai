@@ -63,18 +63,19 @@ export function SignUpForm() {
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto">
-      <CardHeader>
-        <CardTitle>Create Account</CardTitle>
+    <Card className="mx-auto w-full max-w-md overflow-hidden border-emerald-900/10 bg-white/90 shadow-2xl shadow-emerald-950/10 backdrop-blur dark:border-emerald-100/10 dark:bg-gray-900/90">
+      <CardHeader className="border-b border-emerald-900/10 bg-gradient-to-br from-emerald-50 to-cyan-50/60 p-7 dark:border-emerald-100/10 dark:from-emerald-950/40 dark:to-cyan-950/20">
+        <CardTitle className="text-2xl font-black">Create your learning account</CardTitle>
         <CardDescription>Join Tigray Tutor to start learning</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-7">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input
               id="email"
               type="email"
+              placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -85,6 +86,7 @@ export function SignUpForm() {
             <Input
               id="password"
               type="password"
+              placeholder="At least 8 characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -95,12 +97,13 @@ export function SignUpForm() {
             <Input
               id="confirmPassword"
               type="password"
+              placeholder="Repeat your password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
             />
           </div>
-          <Button type="submit" className="w-full" disabled={isLoading}>
+          <Button type="submit" className="w-full shadow-lg shadow-emerald-200 dark:shadow-none" disabled={isLoading}>
             {isLoading ? 'Creating account...' : 'Create Account'}
           </Button>
         </form>
@@ -114,7 +117,7 @@ export function SignUpForm() {
             </span>
           </div>
         </div>
-        <Button variant="outline" className="w-full" onClick={handleGoogleSignUp}>
+        <Button variant="outline" className="w-full border-emerald-900/15 hover:border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30" onClick={handleGoogleSignUp}>
           Sign up with Google
         </Button>
       </CardContent>

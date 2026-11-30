@@ -3,7 +3,20 @@
     "eslint:recommended",
     "next/core-web-vitals"
   ],
+  "ignorePatterns": ["public/**", ".next/**", "node_modules/**"],
   "rules": {
     "prettier/prettier": "off"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["*.ts", "*.tsx"],
+      "parser": "@typescript-eslint/parser",
+      "plugins": ["@typescript-eslint"],
+      "rules": {
+        "no-undef": "off",
+        "no-unused-vars": "off",
+        "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }]
+      }
+    }
+  ]
 }

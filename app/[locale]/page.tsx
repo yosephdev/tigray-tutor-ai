@@ -1,507 +1,271 @@
-"use client";
-
-import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {
-  Brain,
-  Globe,
-  Wifi,
-  Shield,
-  Trophy,
-  ChevronLeft,
-  ChevronRight,
-  Star,
   ArrowRight,
-  CheckCircle2,
-  Download,
-  MessageSquare,
-  GraduationCap,
-  Play,
-  Sparkles,
   BookOpen,
+  Brain,
+  Check,
+  CloudOff,
+  GraduationCap,
+  Languages,
+  MessageSquareText,
+  Play,
+  ShieldCheck,
+  Sparkles,
 } from "lucide-react";
-import { useAuth } from "@/components/auth/AuthProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import type { Metadata } from "next";
 
-// ─── Stat Counter ────────────────────────────────────────────────────────────
-function StatCounter({
-  target,
-  suffix = "",
-  label,
-}: {
-  target: number;
-  suffix?: string;
-  label: string;
-}) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const started = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started.current) {
-          started.current = true;
-          const duration = 1800;
-          const step = Math.ceil(target / (duration / 16));
-          let current = 0;
-          const timer = setInterval(() => {
-            current = Math.min(current + step, target);
-            setCount(current);
-            if (current >= target) clearInterval(timer);
-          }, 16);
-        }
-      },
-      { threshold: 0.4 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [target]);
-
-  return (
-    <div ref={ref} className="text-center">
-      <div className="text-4xl md:text-5xl font-extrabold text-white mb-1">
-        {count.toLocaleString()}
-        {suffix}
-      </div>
-      <div className="text-indigo-200 text-sm font-medium uppercase tracking-widest">
-        {label}
-      </div>
-    </div>
-  );
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { en: "/en", ti: "/ti", "x-default": "/en" },
+    },
+  };
 }
 
-// ─── Testimonials ─────────────────────────────────────────────────────────────
-const TESTIMONIALS = [
-  {
-    name: "Tigist Hailu",
-    role: "Grade 10 Student",
-    avatar: "TH",
-    quote:
-      "Tigray Tutor helped me pass my national exams. The Tigrinya explanations make every topic so much clearer than my textbook.",
-    stars: 5,
-  },
-  {
-    name: "Amanuel Berhe",
-    role: "Parent",
-    avatar: "AB",
-    quote:
-      "My children can study even when there is no internet. This offline feature is a game-changer for our village.",
-    stars: 5,
-  },
-  {
-    name: "Miriam Teklay",
-    role: "Teacher, Mekelle",
-    avatar: "MT",
-    quote:
-      "I recommend Tigray Tutor to all my students. It follows the Ethiopian national curriculum perfectly.",
-    stars: 5,
-  },
-  {
-    name: "Yonas Gebre",
-    role: "Grade 8 Student",
-    avatar: "YG",
-    quote:
-      "The AI tutor is patient and always available. It explains maths step-by-step until I understand.",
-    stars: 5,
-  },
-];
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Tigray Tutor AI",
+  alternateName: "Tutor.Ternafit",
+  url: "https://tutor.ternafit.org",
+  logo: "https://tutor.ternafit.org/pwa-512x512.png",
+  description: "A bilingual, offline-ready AI learning platform for Tigray students, Grades 1-12.",
+  inLanguage: ["en", "ti"],
+  parentOrganization: { "@type": "Organization", name: "Ternafit", url: "https://ternafit.org" },
+};
 
-function TestimonialCarousel() {
-  const [index, setIndex] = useState(0);
-
-  const prev = () =>
-    setIndex((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
-  const next = () => setIndex((i) => (i + 1) % TESTIMONIALS.length);
-
-  useEffect(() => {
-    const t = setInterval(next, 5200);
-    return () => clearInterval(t);
-  }, []);
-
-  const t = TESTIMONIALS[index];
-  return (
-    <div className="relative max-w-2xl mx-auto">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-100 dark:border-gray-700 min-h-[220px] transition-all duration-500">
-        <div className="flex gap-1 mb-4">
-          {Array.from({ length: t.stars }).map((_, i) => (
-            <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-          ))}
-        </div>
-        <blockquote className="text-gray-700 dark:text-gray-200 text-lg leading-relaxed mb-6">
-          &ldquo;{t.quote}&rdquo;
-        </blockquote>
-        <div className="flex items-center gap-3">
-          <div className="h-11 w-11 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 font-bold flex items-center justify-center text-sm flex-shrink-0">
-            {t.avatar}
-          </div>
-          <div>
-            <div className="font-semibold text-gray-900 dark:text-white">{t.name}</div>
-            <div className="text-sm text-gray-500 dark:text-gray-400">{t.role}</div>
-          </div>
-        </div>
-      </div>
-
-      <button
-        onClick={prev}
-        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 h-10 w-10 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-600 transition"
-        aria-label="Previous testimonial"
-      >
-        <ChevronLeft className="h-4 w-4 text-gray-600 dark:text-gray-300" />
-      </button>
-      <button
-        onClick={next}
-        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 h-10 w-10 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-600 transition"
-        aria-label="Next testimonial"
-      >
-        <ChevronRight className="h-4 w-4 text-gray-600 dark:text-gray-300" />
-      </button>
-
-      <div className="flex justify-center gap-2 mt-6">
-        {TESTIMONIALS.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setIndex(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              i === index ? "w-6 bg-indigo-600" : "w-2 bg-gray-300 dark:bg-gray-600"
-            }`}
-            aria-label={`Go to testimonial ${i + 1}`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ─── Features ─────────────────────────────────────────────────────────────────
 const FEATURES = [
   {
+    icon: Languages,
+    title: "Learn in your language",
+    description: "Move between Tigrinya and English explanations without losing the thread of a lesson.",
+  },
+  {
     icon: Brain,
-    title: "Gemini AI Tutor",
-    desc: "Google Gemini AI explains concepts in clear Tigrinya or English, answering any curriculum question instantly.",
-    color: "bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400",
-  },
-  {
-    icon: Globe,
-    title: "Bilingual – Tigrinya & English",
-    desc: "Switch seamlessly between Tigrinya and English. All curriculum content is available in both languages.",
-    color: "bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400",
-  },
-  {
-    icon: Wifi,
-    title: "Works Offline",
-    desc: "Download lessons and study anywhere. Progress syncs automatically when you reconnect.",
-    color: "bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400",
+    title: "Ask, don't just search",
+    description: "Use the AI tutor to unpack difficult ideas, request examples, and work step by step.",
   },
   {
     icon: BookOpen,
-    title: "Ethiopian Curriculum",
-    desc: "Aligned with the national curriculum for Grades 1–12 across Mathematics, Science, English, and more.",
-    color: "bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400",
+    title: "Built around school",
+    description: "Explore subjects and grade levels from primary school through Grade 12.",
   },
   {
-    icon: Trophy,
-    title: "Progress Tracking",
-    desc: "Track mastery per subject and grade. Celebrate milestones and stay motivated with achievements.",
-    color: "bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400",
+    icon: CloudOff,
+    title: "Ready for weak connections",
+    description: "Install the app and keep supported learning material available when connectivity drops.",
   },
   {
-    icon: Shield,
-    title: "Safe & Private",
-    desc: "Student data secured with Firebase Auth. No ads, no tracking. Built exclusively for learners.",
-    color: "bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400",
+    icon: ShieldCheck,
+    title: "A calmer learning space",
+    description: "No advertising-led interface - just focused tools designed for students and educators.",
   },
   {
-    icon: Download,
-    title: "PDF Study Materials",
-    desc: "Upload your textbooks or past papers and let the AI answer questions directly from them.",
-    color: "bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400",
-  },
-  {
-    icon: MessageSquare,
-    title: "24/7 AI Support",
-    desc: "Ask any question at any time. The AI tutor never sleeps and never gets frustrated.",
-    color: "bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400",
+    icon: GraduationCap,
+    title: "Part of Ternafit",
+    description: "The learning platform among Ternafit's four connected platforms for the Tigray community.",
   },
 ];
 
-// ─── How It Works ─────────────────────────────────────────────────────────────
 const STEPS = [
-  {
-    num: "01",
-    title: "Create a Free Account",
-    desc: "Sign up in seconds with your email or Google account. No credit card required.",
-  },
-  {
-    num: "02",
-    title: "Choose Subject & Grade",
-    desc: "Select from Grades 1–12 and subjects aligned with the Ethiopian national curriculum.",
-  },
-  {
-    num: "03",
-    title: "Chat, Learn, and Practice",
-    desc: "Ask questions in Tigrinya or English, work through lessons, and get instant AI feedback.",
-  },
-  {
-    num: "04",
-    title: "Track Your Progress",
-    desc: "Watch your mastery grow with visual progress indicators and milestone achievements.",
-  },
+  ["01", "Pick a level", "Choose your grade and the subject you want to work on."],
+  ["02", "Ask naturally", "Write a question in Tigrinya or English and add the context you already know."],
+  ["03", "Learn actively", "Ask for another explanation, a worked example, or a short practice exercise."],
 ];
 
-// ─── Newsletter ────────────────────────────────────────────────────────────────
-function NewsletterSignup() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    setSubmitted(true);
-    setEmail("");
-  };
-
-  return (
-    <div className="bg-indigo-600 rounded-2xl p-8 md:p-12 text-center">
-      <Sparkles className="mx-auto h-8 w-8 text-indigo-200 mb-4" />
-      <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Stay Updated</h2>
-      <p className="text-indigo-200 mb-6 max-w-md mx-auto">
-        Get the latest lessons, curriculum updates, and AI improvements delivered to your inbox.
-      </p>
-      {submitted ? (
-        <div className="flex items-center justify-center gap-2 text-white font-medium">
-          <CheckCircle2 className="h-5 w-5" />
-          Thank you! We&apos;ll be in touch soon.
-        </div>
-      ) : (
-        <form
-          onSubmit={handleSubmit}
-          className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-        >
-          <input
-            type="email"
-            required
-            placeholder="your@email.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="flex-1 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-indigo-300 focus:outline-none focus:ring-2 focus:ring-white/40"
-            aria-label="Email address for newsletter"
-          />
-          <button
-            type="submit"
-            className="px-6 py-3 rounded-xl bg-white text-indigo-700 font-semibold hover:bg-indigo-50 transition"
-          >
-            Subscribe
-          </button>
-        </form>
-      )}
-    </div>
-  );
-}
-
-// ─── Page ──────────────────────────────────────────────────────────────────────
 export default function LandingPage() {
-  const { user } = useAuth();
-
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
+    <div className="min-h-screen overflow-x-clip bg-[#fbfdfb] dark:bg-[#07110f]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+      />
       <Navbar />
 
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden pt-24 pb-28 md:pt-32 md:pb-36">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 -right-40 h-[600px] w-[600px] rounded-full bg-indigo-100 dark:bg-indigo-950 opacity-60 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-violet-100 dark:bg-violet-950 opacity-50 blur-3xl"
-        />
+      <main id="main-content">
+        <section className="relative overflow-hidden pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24">
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgba(16,185,129,.18),transparent_32%),radial-gradient(circle_at_88%_30%,rgba(6,182,212,.16),transparent_30%),linear-gradient(180deg,#f0fdfa_0%,#fbfdfb_58%,transparent_100%)] dark:bg-[radial-gradient(circle_at_12%_18%,rgba(16,185,129,.12),transparent_32%),radial-gradient(circle_at_88%_30%,rgba(6,182,212,.1),transparent_30%)]"
+          />
+          <div className="relative container mx-auto grid items-center gap-14 px-4 lg:grid-cols-[1.04fr_.96fr] lg:gap-16">
+            <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-emerald-700 shadow-sm backdrop-blur dark:border-emerald-800 dark:bg-gray-900/80 dark:text-emerald-300">
+                <Sparkles className="h-4 w-4" aria-hidden />
+                A Ternafit learning platform
+              </div>
 
-        <div className="relative container mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 dark:bg-indigo-900/40 border border-indigo-100 dark:border-indigo-800 px-4 py-1.5 text-sm font-medium text-indigo-700 dark:text-indigo-300 mb-8">
-            <Sparkles className="h-3.5 w-3.5" />
-            Powered by Google Gemini AI
-          </div>
+              <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-gray-950 sm:text-5xl lg:text-6xl dark:text-white">
+                A patient tutor, in
+                <span className="block bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent dark:from-emerald-400 dark:to-cyan-400">
+                  Tigrinya and English.
+                </span>
+              </h1>
 
-          <h1 className="text-5xl md:text-7xl font-extrabold leading-tight mb-4 text-gray-900 dark:text-white">
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-              AI-Powered Learning
-            </span>
-            <br />
-            for Tigray Students
-          </h1>
+              <p lang="ti" className="mt-5 text-xl font-bold text-emerald-700 dark:text-emerald-300">
+                መምህር ትግራይ — ንህዝቢ ትግራይ ትምህርቲ
+              </p>
+              <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-gray-600 lg:mx-0 dark:text-gray-300">
+                Understand difficult school topics, practise at your pace, and keep learning when the internet is unreliable.
+              </p>
 
-          <p className="text-xl md:text-2xl text-indigo-600 dark:text-indigo-400 mb-3 font-semibold">
-            መምህር ትግራይ — ንህዝቢ ትግራይ ትምህርቲ
-          </p>
-
-          <p className="max-w-2xl mx-auto text-lg text-gray-500 dark:text-gray-400 mb-10 leading-relaxed">
-            Study Grades 1–12 in Tigrinya or English. Works offline. Aligned
-            with the Ethiopian national curriculum. Free forever.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            {user ? (
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition shadow-lg shadow-indigo-200 dark:shadow-none"
-              >
-                Go to Dashboard <ArrowRight className="h-4 w-4" />
-              </Link>
-            ) : (
-              <>
-                <Link
-                  href="/auth/signup"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition shadow-lg shadow-indigo-200 dark:shadow-none"
-                >
-                  Start Learning Free <ArrowRight className="h-4 w-4" />
-                </Link>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
                 <Link
                   href="/demo"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-7 py-3 font-bold text-white shadow-lg shadow-emerald-200 transition hover:bg-emerald-700 dark:shadow-none"
                 >
-                  <Play className="h-4 w-4" />
-                  Try the Demo
+                  Try the tutor <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
+                <Link
+                  href="/lessons"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white/80 px-7 py-3 font-bold text-gray-800 transition hover:border-emerald-300 hover:bg-emerald-50 dark:border-gray-700 dark:bg-gray-900/80 dark:text-gray-100 dark:hover:bg-gray-800"
+                >
+                  <Play className="h-4 w-4" aria-hidden /> Explore lessons
+                </Link>
+              </div>
 
-      {/* ── Stats ── */}
-      <section className="bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 py-16">
-        <div className="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-10">
-          <StatCounter target={12000} suffix="+" label="Students" />
-          <StatCounter target={6} label="Subjects" />
-          <StatCounter target={12} label="Grade Levels" />
-          <StatCounter target={98} suffix="%" label="Satisfaction" />
-        </div>
-      </section>
+              <div className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium text-gray-600 lg:justify-start dark:text-gray-400">
+                {["Grades 1-12", "No credit card", "Offline-ready"].map((item) => (
+                  <span key={item} className="inline-flex items-center gap-1.5">
+                    <Check className="h-4 w-4 text-emerald-600" aria-hidden />
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
 
-      {/* ── How It Works ── */}
-      <section className="py-20 md:py-28 bg-gray-50 dark:bg-gray-900">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/40 px-3 py-1 rounded-full mb-3">
-              Simple Process
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
-              How It Works
-            </h2>
-            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-              Get started in minutes. No technical knowledge needed.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-4 gap-8 relative">
-            <div
-              aria-hidden
-              className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-indigo-200 via-indigo-400 to-violet-300 dark:from-indigo-800 dark:to-violet-800"
-            />
-            {STEPS.map((step, i) => (
-              <div key={i} className="relative flex flex-col items-center text-center">
-                <div className="h-20 w-20 rounded-2xl bg-white dark:bg-gray-800 border-2 border-indigo-200 dark:border-indigo-800 shadow-md flex items-center justify-center mb-4 z-10">
-                  <span className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
-                    {step.num}
+            <div className="relative mx-auto w-full max-w-xl" aria-label="Example AI tutoring conversation">
+              <div aria-hidden className="absolute -inset-4 rounded-[2.2rem] bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 blur-2xl" />
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-gray-200 bg-white shadow-2xl shadow-emerald-950/10 dark:border-gray-800 dark:bg-gray-900 dark:shadow-black/30">
+                <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 dark:border-gray-800">
+                  <div className="flex items-center gap-3">
+                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-600 text-white">
+                      <GraduationCap className="h-5 w-5" aria-hidden />
+                    </div>
+                    <div>
+                      <p className="font-bold text-gray-900 dark:text-white">Tigray Tutor</p>
+                      <p className="text-xs text-emerald-600 dark:text-emerald-400">Ready to help</p>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+                    EN · ትግ
                   </span>
                 </div>
-                <h3 className="font-bold text-gray-900 dark:text-white mb-2">{step.title}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Features Grid ── */}
-      <section className="py-20 md:py-28">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/40 px-3 py-1 rounded-full mb-3">
-              Everything You Need
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
-              Built for Tigray Learners
-            </h2>
-            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-              Every feature designed with students, parents, and teachers in mind.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {FEATURES.map((f, i) => (
-              <div
-                key={i}
-                className="group rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className={`h-12 w-12 rounded-xl ${f.color} flex items-center justify-center mb-4`}>
-                  <f.icon className="h-6 w-6" />
+                <div className="space-y-5 bg-gray-50/70 p-5 sm:p-7 dark:bg-gray-950/40">
+                  <div className="ml-auto max-w-[86%] rounded-2xl rounded-br-md bg-emerald-600 px-4 py-3 text-sm leading-6 text-white">
+                    Can you explain photosynthesis in simple words?
+                  </div>
+                  <div className="flex max-w-[92%] items-start gap-3">
+                    <div className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-cyan-100 text-cyan-700 dark:bg-cyan-900/50 dark:text-cyan-300">
+                      <Brain className="h-4 w-4" aria-hidden />
+                    </div>
+                    <div className="rounded-2xl rounded-tl-md border border-gray-200 bg-white px-4 py-3 text-sm leading-6 text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
+                      Think of a leaf as a tiny kitchen. It uses sunlight for energy, takes in carbon dioxide from the air, and pulls water through the roots to make sugar for the plant.
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-center text-xs font-semibold text-gray-600 dark:text-gray-300">
+                    {["Simplify", "In Tigrinya", "Quiz me"].map((label) => (
+                      <div key={label} className="rounded-lg border border-gray-200 bg-white px-2 py-2.5 dark:border-gray-700 dark:bg-gray-800">
+                        {label}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="font-bold text-gray-900 dark:text-white mb-2">{f.title}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{f.desc}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Testimonials ── */}
-      <section className="py-20 md:py-28 bg-gray-50 dark:bg-gray-900">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/40 px-3 py-1 rounded-full mb-3">
-              Community
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
-              What Students Are Saying
-            </h2>
-            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-              Real feedback from learners across Tigray.
-            </p>
-          </div>
-          <TestimonialCarousel />
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="py-20 md:py-28">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl p-10 md:p-16 text-center shadow-2xl shadow-indigo-200 dark:shadow-none">
-            <GraduationCap className="mx-auto h-14 w-14 text-white/80 mb-6" />
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
-              Ready to Start Learning?
-            </h2>
-            <p className="text-indigo-200 text-lg mb-8 max-w-xl mx-auto">
-              Join thousands of students from Tigray who are using AI to master
-              their curriculum — for free.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/auth/signup"
-                className="px-8 py-3.5 rounded-xl bg-white text-indigo-700 font-bold hover:bg-indigo-50 transition"
-              >
-                Create Free Account
-              </Link>
-              <Link
-                href="/demo"
-                className="px-8 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20 transition inline-flex items-center gap-2"
-              >
-                <Play className="h-4 w-4" /> Try Demo First
-              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Newsletter ── */}
-      <section className="py-12 pb-24">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <NewsletterSignup />
-        </div>
-      </section>
+        <section aria-label="Platform highlights" className="border-y border-gray-800 bg-gray-950 py-8 text-white">
+          <div className="container mx-auto grid grid-cols-2 gap-6 px-4 text-center sm:grid-cols-4">
+            {[["1-12", "Grade levels"], ["2", "Learning languages"], ["6", "Core subjects"], ["PWA", "Installable app"]].map(([value, label]) => (
+              <div key={label}>
+                <p className="text-2xl font-black text-emerald-300 sm:text-3xl">{value}</p>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-gray-400">{label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="py-20 sm:py-24" aria-labelledby="features-heading">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-sm font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Designed for real learning conditions</p>
+              <h2 id="features-heading" className="mt-3 text-3xl font-black text-gray-950 sm:text-4xl dark:text-white">Useful where it matters most</h2>
+              <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">Clear explanations, a focused interface, and flexible access across devices and connections.</p>
+            </div>
+            <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {FEATURES.map(({ icon: Icon, title, description }) => (
+                <article key={title} className="rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-950/5 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-emerald-800">
+                  <div className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"><Icon className="h-5 w-5" aria-hidden /></div>
+                  <h3 className="mt-5 text-lg font-bold text-gray-950 dark:text-white">{title}</h3>
+                  <p className="mt-2 leading-7 text-gray-600 dark:text-gray-400">{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-gray-50 py-20 sm:py-24 dark:bg-gray-900/60" aria-labelledby="steps-heading">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-sm font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">A simple learning loop</p>
+              <h2 id="steps-heading" className="mt-3 text-3xl font-black text-gray-950 sm:text-4xl dark:text-white">From question to confidence</h2>
+            </div>
+            <ol className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
+              {STEPS.map(([number, title, description]) => (
+                <li key={number} className="rounded-2xl border border-gray-200 bg-white p-7 dark:border-gray-800 dark:bg-gray-950">
+                  <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">{number}</span>
+                  <h3 className="mt-5 text-xl font-bold text-gray-950 dark:text-white">{title}</h3>
+                  <p className="mt-3 leading-7 text-gray-600 dark:text-gray-400">{description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="px-4 py-20 sm:py-24" aria-labelledby="ecosystem-heading">
+          <div className="container relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[#082f2a] px-6 py-12 text-white shadow-2xl shadow-emerald-950/15 sm:px-10 sm:py-16 lg:px-14">
+            <div aria-hidden className="absolute -right-32 -top-32 h-80 w-80 rounded-full bg-cyan-400/15 blur-3xl" />
+            <div aria-hidden className="absolute -bottom-40 -left-24 h-80 w-80 rounded-full bg-amber-300/10 blur-3xl" />
+            <div className="relative grid gap-12 lg:grid-cols-[.82fr_1.18fr] lg:items-center">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[.18em] text-emerald-300">One of four Ternafit platforms</p>
+                <h2 id="ecosystem-heading" className="mt-4 text-3xl font-black leading-tight sm:text-4xl">Learning connected to a wider mission</h2>
+                <p className="mt-5 max-w-xl text-lg leading-8 text-emerald-50/75">Tutor is the education platform in the Ternafit ecosystem, alongside the parent organisation, Tigray community platform, and Connect.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[["ternafit.org", "Ternafit", "Parent organisation"], ["tigray.ternafit.org", "Tigray.Ternafit", "Tigray community platform"], ["connect.ternafit.org", "Connect.Ternafit", "Connection platform"], ["tutor.ternafit.org", "Tutor.Ternafit", "AI learning platform"]].map(([href, name, role], index) => (
+                  <a key={href} href={`https://${href}`} aria-current={index === 3 ? "page" : undefined} className={`group flex min-h-40 flex-col justify-between rounded-2xl border p-5 transition hover:-translate-y-1 ${index === 3 ? "border-emerald-300/60 bg-emerald-400/15" : "border-white/15 bg-white/[.07] hover:border-white/30 hover:bg-white/10"}`}>
+                    <span className={`grid h-9 w-9 place-items-center rounded-full text-sm font-black ${index === 3 ? "bg-emerald-300 text-emerald-950" : "bg-white/10 text-white"}`}>0{index + 1}</span>
+                    <span>
+                      <span className="block font-bold text-white">{name}</span>
+                      <span className="mt-1 block text-sm text-emerald-50/60">{role}</span>
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">{href}<ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden /></span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-4 pb-24">
+          <div className="container mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 to-cyan-700 px-6 py-12 text-center text-white shadow-2xl shadow-emerald-200 dark:shadow-none sm:px-12 sm:py-16">
+            <MessageSquareText className="mx-auto h-11 w-11 text-emerald-200" aria-hidden />
+            <h2 className="mt-5 text-3xl font-black sm:text-4xl">Bring your next question.</h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-emerald-100">Try the tutor before creating an account, or sign in to continue your learning journey.</p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link href="/demo" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-7 py-3 font-bold text-emerald-700 hover:bg-emerald-50">Open the demo <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href="/auth/signin" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/30 bg-white/10 px-7 py-3 font-bold text-white hover:bg-white/20">Sign in</Link>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>

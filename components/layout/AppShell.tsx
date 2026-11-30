@@ -22,14 +22,14 @@ export function AppShell({ children, title }: AppShellProps) {
 
   return (
     <AuthGuard>
-      <div className="flex min-h-screen bg-muted/30">
+      <div className="flex min-h-screen bg-[radial-gradient(circle_at_80%_0%,rgba(16,185,129,.09),transparent_28%),#f6faf8] dark:bg-[radial-gradient(circle_at_80%_0%,rgba(16,185,129,.08),transparent_28%),#07110f]">
         {/* Desktop Sidebar */}
         <Sidebar className="hidden md:flex" />
 
         {/* Mobile Sidebar Overlay */}
         {mobileMenuOpen && (
           <div
-            className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-50 bg-emerald-950/60 backdrop-blur-sm md:hidden"
             onClick={() => setMobileMenuOpen(false)}
           >
             <div 
@@ -42,13 +42,13 @@ export function AppShell({ children, title }: AppShellProps) {
         )}
 
         {/* Main Content */}
-        <div className="flex flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col">
           <Header
             title={title}
             onMenuClick={() => setMobileMenuOpen(true)}
           />
 
-          <main className="flex-1 p-4 md:p-6">
+          <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
             {children}
           </main>
         </div>

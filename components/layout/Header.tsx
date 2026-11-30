@@ -25,7 +25,7 @@ export function Header({ onMenuClick, title }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4 md:px-6">
+    <header className="sticky top-0 z-40 flex h-[4.5rem] items-center gap-3 border-b border-emerald-900/10 bg-white/80 px-4 shadow-sm shadow-emerald-950/[.03] backdrop-blur-xl dark:border-emerald-100/10 dark:bg-[#07110f]/80 md:px-6">
       {/* Mobile menu button */}
       <Button
         variant="ghost"
@@ -39,19 +39,19 @@ export function Header({ onMenuClick, title }: HeaderProps) {
 
       {/* Page title */}
       {title && (
-        <h1 className="text-lg font-semibold md:text-xl">{title}</h1>
+        <h1 className="text-lg font-black tracking-tight text-gray-950 dark:text-white md:text-xl">{title}</h1>
       )}
 
       {/* Search */}
-      <div className="flex-1 md:max-w-sm">
+      <div className="hidden flex-1 sm:block md:max-w-sm">
         <div className="relative">
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3 top-3.5 h-4 w-4 text-emerald-700/60 dark:text-emerald-300/60" />
           <Input
             type="search"
             placeholder="Search lessons..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-8 bg-muted/50"
+            className="border-emerald-900/10 bg-emerald-50/70 pl-9 focus-visible:bg-white dark:border-emerald-100/10 dark:bg-emerald-950/30"
           />
         </div>
       </div>
@@ -61,7 +61,7 @@ export function Header({ onMenuClick, title }: HeaderProps) {
         <div
           className={`flex items-center gap-1 text-xs px-2 py-1 rounded-full ${
             isOnline
-              ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+              ? "border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
               : "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400"
           }`}
         >
@@ -92,7 +92,7 @@ export function Header({ onMenuClick, title }: HeaderProps) {
 
         {/* User avatar */}
         {user && (
-          <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-medium text-primary">
+          <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-emerald-600 to-cyan-600 text-sm font-black text-white shadow-sm">
             {user.email?.[0].toUpperCase()}
           </div>
         )}

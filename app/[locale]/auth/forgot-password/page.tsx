@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { toast, Toaster } from "react-hot-toast";
 import { ArrowLeft, Mail, CheckCircle } from "lucide-react";
@@ -31,11 +31,11 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-indigo-950 flex flex-col">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[radial-gradient(circle_at_15%_10%,rgba(16,185,129,.18),transparent_28%),radial-gradient(circle_at_90%_85%,rgba(6,182,212,.16),transparent_30%),#f6faf8] dark:bg-[radial-gradient(circle_at_15%_10%,rgba(16,185,129,.1),transparent_28%),#07110f]">
       <Toaster position="top-center" toastOptions={{ duration: 3500 }} />
 
       {/* Top bar */}
-      <header className="flex items-center px-6 py-4">
+      <header className="mx-auto flex w-full max-w-6xl items-center px-4 py-5 sm:px-6">
         <Link
           href="/auth/signin"
           className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
@@ -68,7 +68,7 @@ export default function ForgotPasswordPage() {
                 Didn&apos;t receive it?{" "}
                 <button
                   onClick={() => setSent(false)}
-                  className="underline text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 cursor-pointer"
+                  className="underline text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 cursor-pointer"
                 >
                   Try again
                 </button>
@@ -78,7 +78,7 @@ export default function ForgotPasswordPage() {
             /* Form state */
             <>
               <div className="text-center space-y-2">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-lg mb-2">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-cyan-600 text-white shadow-lg mb-2">
                   <Mail className="h-6 w-6" />
                 </div>
                 <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
@@ -105,14 +105,14 @@ export default function ForgotPasswordPage() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
                       required
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                      className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold shadow-md disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
+                    className="w-full py-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-700 hover:to-cyan-700 text-white font-semibold shadow-md disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
                   >
                     {isLoading ? "Sending…" : "Send Reset Link"}
                   </button>
@@ -122,7 +122,7 @@ export default function ForgotPasswordPage() {
                   Remember your password?{" "}
                   <Link
                     href="/auth/signin"
-                    className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
                   >
                     Sign in
                   </Link>

@@ -91,7 +91,7 @@ export function OfflineIndicator() {
         )}
 
         {isOnline && isSyncing && (
-          <div className="bg-indigo-600 text-white px-4 py-2 flex items-center gap-2 text-sm">
+          <div className="bg-emerald-600 text-white px-4 py-2 flex items-center gap-2 text-sm">
             <RefreshCw className="h-4 w-4 animate-spin flex-shrink-0" />
             <span>Syncing your progress…</span>
           </div>
@@ -102,7 +102,7 @@ export function OfflineIndicator() {
       {updateAvailable && !dismissUpdate && (
         <div
           role="alert"
-          className="fixed bottom-20 right-4 z-50 bg-indigo-700 text-white rounded-2xl shadow-2xl p-4 max-w-xs flex items-start gap-3"
+          className="fixed bottom-20 right-4 z-50 bg-emerald-700 text-white rounded-2xl shadow-2xl p-4 max-w-xs flex items-start gap-3"
         >
           <Download className="h-5 w-5 mt-0.5 flex-shrink-0" />
           <div className="flex-1 min-w-0">
@@ -205,7 +205,7 @@ export function OfflineIndicator() {
               <div className="h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
-                    storageUsage.percentage > 80 ? "bg-amber-500" : "bg-indigo-600"
+                    storageUsage.percentage > 80 ? "bg-amber-500" : "bg-emerald-600"
                   }`}
                   style={{ width: `${Math.min(storageUsage.percentage, 100)}%` }}
                 />

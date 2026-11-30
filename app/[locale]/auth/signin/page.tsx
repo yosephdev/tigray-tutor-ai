@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { Toaster } from "react-hot-toast";
 
@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 
 export default function SignInPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-indigo-950 flex flex-col">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[radial-gradient(circle_at_15%_10%,rgba(16,185,129,.18),transparent_28%),radial-gradient(circle_at_90%_85%,rgba(6,182,212,.16),transparent_30%),#f6faf8] dark:bg-[radial-gradient(circle_at_15%_10%,rgba(16,185,129,.1),transparent_28%),#07110f]">
       <Toaster position="top-center" toastOptions={{ duration: 3500 }} />
 
       {/* Top bar */}
-      <header className="flex items-center justify-between px-6 py-4">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md group-hover:shadow-indigo-300 transition-shadow">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-600 to-cyan-600 flex items-center justify-center text-white font-bold text-sm shadow-md group-hover:shadow-emerald-300 transition-shadow">
             ት
           </div>
           <span className="font-bold text-gray-900 dark:text-white text-lg">
@@ -27,7 +27,7 @@ export default function SignInPage() {
           Don&apos;t have an account?{" "}
           <Link
             href="/auth/signup"
-            className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+            className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
           >
             Sign up free
           </Link>
@@ -39,7 +39,7 @@ export default function SignInPage() {
         <div className="w-full max-w-md space-y-8">
           {/* Heading */}
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-2xl shadow-lg mb-2">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-cyan-600 text-white text-2xl shadow-lg mb-2">
               ት
             </div>
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white">

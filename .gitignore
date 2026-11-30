@@ -75,6 +75,7 @@ tmp/
 public/sw.js
 public/workbox-*.js
 public/worker-*.js
+public/fallback-*.js
 public/sw.js.map
 public/workbox-*.js.map
 public/worker-*.js.map
@@ -96,3 +97,7 @@ storage.rules
 .idx/
 
 .firebase/
+
+# Cloudflare build output
+.open-next/
+.wrangler/

@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix"
   },
   "dependencies": {
@@ -40,7 +40,7 @@
     "firebase": "^10.14.1",
     "firebase-admin": "^12.6.0",
     "lucide-react": "^0.460.0",
-    "next": "14.2.30",
+    "next": "^15.5.18",
     "next-intl": "^4.7.0",
     "next-pwa": "^5.6.0",
     "next-themes": "^0.4.6",
@@ -64,7 +64,7 @@
     "@types/react-dom": "^18",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
-    "eslint-config-next": "14.2.30",
+    "eslint-config-next": "^15.5.18",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"

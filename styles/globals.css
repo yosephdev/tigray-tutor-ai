@@ -8,8 +8,8 @@
 @layer base {
   :root {
     /* Radix / shadcn token surface */
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --background: 120 20% 99%;
+    --foreground: 164 45% 10%;
 
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
@@ -17,7 +17,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 238 92% 62%;       /* indigo-600 */
+    --primary: 160 84% 39%;       /* emerald-600 */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 40% 96%;
@@ -26,7 +26,7 @@
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 263 85% 64%;        /* violet-500 */
+    --accent: 188 86% 37%;        /* cyan-600 */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -34,46 +34,46 @@
 
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 238 92% 62%;
+    --ring: 160 84% 39%;
 
     --radius: 0.75rem;
 
     /* Brand palette */
-    --brand-50:  238 100% 97%;
-    --brand-100: 238 100% 93%;
-    --brand-500: 238 84%  67%;
-    --brand-600: 238 92%  62%;   /* primary */
-    --brand-700: 238 100% 55%;
+    --brand-50:  152 81% 96%;
+    --brand-100: 149 80% 90%;
+    --brand-500: 160 84%  39%;
+    --brand-600: 160 84%  39%;   /* primary */
+    --brand-700: 161 94% 30%;
   }
 
   .dark {
-    --background: 222 47% 5%;    /* near-black with slight blue */
+    --background: 164 42% 5%;    /* near-black with an emerald cast */
     --foreground: 213 31% 91%;
 
-    --card: 222 47% 8%;
+    --card: 164 35% 8%;
     --card-foreground: 213 31% 91%;
 
-    --popover: 222 47% 8%;
+    --popover: 164 35% 8%;
     --popover-foreground: 213 31% 91%;
 
-    --primary: 238 100% 70%;
+    --primary: 158 64% 52%;
     --primary-foreground: 222 47% 5%;
 
-    --secondary: 222 47% 14%;
+    --secondary: 164 28% 14%;
     --secondary-foreground: 213 31% 91%;
 
-    --muted: 222 47% 14%;
+    --muted: 164 24% 14%;
     --muted-foreground: 215 20% 55%;
 
-    --accent: 263 75% 68%;
+    --accent: 187 72% 55%;
     --accent-foreground: 222 47% 5%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 213 31% 91%;
 
-    --border: 222 47% 16%;
-    --input: 222 47% 16%;
-    --ring: 238 100% 70%;
+    --border: 164 24% 17%;
+    --input: 164 24% 17%;
+    --ring: 158 64% 52%;
   }
 }
 
@@ -128,22 +128,22 @@
 
   /* Gradient text utility */
   .text-gradient {
-    @apply bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent;
   }
   .dark .text-gradient {
-    @apply from-indigo-400 to-violet-400;
+    @apply from-emerald-400 to-cyan-400;
   }
 
   /* Primary CTA button */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2
            px-6 py-3 rounded-xl
-           bg-indigo-600 hover:bg-indigo-700
+           bg-emerald-600 hover:bg-emerald-700
            text-white font-semibold text-sm
-           shadow-md shadow-indigo-200 dark:shadow-none
+           shadow-md shadow-emerald-200 dark:shadow-none
            transition-all duration-200
            focus-visible:outline-none focus-visible:ring-2
-           focus-visible:ring-indigo-500 focus-visible:ring-offset-2;
+           focus-visible:ring-emerald-500 focus-visible:ring-offset-2;
   }
 
   /* Secondary / outline CTA */
@@ -157,14 +157,14 @@
            hover:bg-gray-50 dark:hover:bg-gray-800
            transition-all duration-200
            focus-visible:outline-none focus-visible:ring-2
-           focus-visible:ring-indigo-500 focus-visible:ring-offset-2;
+           focus-visible:ring-emerald-500 focus-visible:ring-offset-2;
   }
 
   /* Section badge pill */
   .section-badge {
     @apply inline-block text-xs font-bold uppercase tracking-widest
-           text-indigo-600 dark:text-indigo-400
-           bg-indigo-50 dark:bg-indigo-900/40
+           text-emerald-600 dark:text-emerald-400
+           bg-emerald-50 dark:bg-emerald-900/40
            px-3 py-1 rounded-full mb-3;
   }
 
@@ -193,13 +193,13 @@
            bg-gray-50 dark:bg-gray-800
            text-gray-900 dark:text-white
            placeholder-gray-400 dark:placeholder-gray-500
-           focus:outline-none focus:ring-2 focus:ring-indigo-500
+           focus:outline-none focus:ring-2 focus:ring-emerald-500
            transition;
   }
 
   /* Chat bubble – user */
   .chat-bubble-user {
-    @apply bg-indigo-600 text-white rounded-2xl rounded-br-none px-4 py-3 text-sm;
+    @apply bg-emerald-600 text-white rounded-2xl rounded-br-none px-4 py-3 text-sm;
   }
 
   /* Chat bubble – AI */
@@ -257,8 +257,8 @@
 }
 
 @keyframes glow {
-  0%, 100% { box-shadow: 0 0 0px 0 rgba(99,102,241,0); }
-  50%       { box-shadow: 0 0 20px 6px rgba(99,102,241,0.25); }
+  0%, 100% { box-shadow: 0 0 0px 0 rgba(5,150,105,0); }
+  50%       { box-shadow: 0 0 20px 6px rgba(5,150,105,0.25); }
 }
 
 @keyframes float {

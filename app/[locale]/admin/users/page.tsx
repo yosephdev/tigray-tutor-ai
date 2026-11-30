@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -61,8 +61,8 @@ export default function AdminUsersPage() {
 
   if (loading || isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#f6faf8] dark:bg-[#07110f]">
+        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-emerald-600 to-cyan-600 text-lg font-black text-white shadow-xl" lang="ti">ት</div>
       </div>
     );
   }
@@ -78,7 +78,7 @@ export default function AdminUsersPage() {
   const roleColors = {
     student: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
     teacher: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
-    admin: "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300",
+    admin: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300",
   };
 
   const stats = {
@@ -90,10 +90,10 @@ export default function AdminUsersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-muted/30">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_80%_0%,rgba(16,185,129,.09),transparent_28%),#f6faf8] dark:bg-[radial-gradient(circle_at_80%_0%,rgba(16,185,129,.08),transparent_28%),#07110f]">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-40 border-b border-emerald-900/10 bg-white/80 shadow-sm shadow-emerald-950/[.03] backdrop-blur-xl dark:border-emerald-100/10 dark:bg-[#07110f]/80">
+        <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-4">
             <Link href="/admin" className="flex items-center gap-2">
               <Shield className="h-6 w-6 text-primary" />
@@ -167,7 +167,7 @@ export default function AdminUsersPage() {
           </Card>
           <Card>
             <CardContent className="pt-4">
-              <div className="text-2xl font-bold text-purple-600">{stats.admins}</div>
+              <div className="text-2xl font-bold text-cyan-600">{stats.admins}</div>
               <p className="text-xs text-muted-foreground">Admins</p>
             </CardContent>
           </Card>

@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { siteConfig } from "@/config/site";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {
   BookOpen,
   MessageSquare,
@@ -58,9 +58,9 @@ export default function DashboardPage() {
     {
       title: "View Progress",
       description: "Track your learning journey",
-      href: "/progress",
+      href: "/lessons",
       icon: TrendingUp,
-      color: "bg-purple-500",
+      color: "bg-cyan-500",
     },
   ];
 

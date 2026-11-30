@@ -65,7 +65,7 @@ export function TigrayTutorChat() {
     fetchMessages();
   }, [user]);
 
-  const sendMessage = async (messageText?: string, imageData?: string) => {
+  const sendMessage = async (messageText?: string, imageData?: string, imageMimeType?: string) => {
     const textToSend = messageText || input.trim();
     if ((!textToSend && !imageData) || !user) return;
 
@@ -99,6 +99,7 @@ export function TigrayTutorChat() {
 
       if (imageData) {
         requestBody.imageData = imageData;
+        requestBody.imageMimeType = imageMimeType;
       }
       
       const response = await fetch('/api/exercises', {
@@ -121,10 +122,9 @@ export function TigrayTutorChat() {
         fetch('/api/user/points', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
           },
-          body: JSON.stringify({ userId: user.uid }),
-        });
+        }).catch(() => {});
       }
       
       const aiMessage: Message = {
@@ -195,8 +195,13 @@ export function TigrayTutorChat() {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      toast.error('Please select an image file');
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'].includes(file.type)) {
+      toast.error('Please select a JPEG, PNG or WebP image');
+      return;
+    }
+
+    if (file.size > 3 * 1024 * 1024) {
+      toast.error('Image is too large (max 3 MB)');
       return;
     }
 
@@ -204,7 +209,7 @@ export function TigrayTutorChat() {
     reader.onload = (e) => {
       const base64 = e.target?.result as string;
       const base64Data = base64.split(',')[1]; 
-      sendMessage('Please analyze this image', base64Data);
+      sendMessage('Please explain what is shown in this image and help me understand it.', base64Data, file.type);
     };
     reader.readAsDataURL(file);
   };
@@ -227,15 +232,6 @@ export function TigrayTutorChat() {
         <p className="text-sm text-muted-foreground">
           💬 Chat • 🎤 Voice • 🖼️ Images • Available in Tigrinya & English
         </p>
-        <div className="flex gap-2 mt-2">
-          <Button 
-            variant="outline" 
-            size="sm" 
-            onClick={() => window.open('/api/test-gemini', '_blank')}
-          >
-            🔧 Test API
-          </Button>
-        </div>
       </div>
       
       <ScrollArea className="flex-1 p-4">

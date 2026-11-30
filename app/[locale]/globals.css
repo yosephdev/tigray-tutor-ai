@@ -17,7 +17,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 238 92% 62%;       /* indigo-600 */
+    --primary: 160 84% 39%;       /* emerald-600 */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 40% 96%;
@@ -26,7 +26,7 @@
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 263 85% 64%;        /* violet-500 */
+    --accent: 188 86% 37%;        /* cyan-600 */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -34,7 +34,7 @@
 
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 238 92% 62%;
+    --ring: 160 84% 39%;
 
     --radius: 0.75rem;
 
@@ -128,22 +128,22 @@
 
   /* Gradient text utility */
   .text-gradient {
-    @apply bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent;
   }
   .dark .text-gradient {
-    @apply from-indigo-400 to-violet-400;
+    @apply from-emerald-400 to-cyan-400;
   }
 
   /* Primary CTA button */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2
            px-6 py-3 rounded-xl
-           bg-indigo-600 hover:bg-indigo-700
+           bg-emerald-600 hover:bg-emerald-700
            text-white font-semibold text-sm
-           shadow-md shadow-indigo-200 dark:shadow-none
+           shadow-md shadow-emerald-200 dark:shadow-none
            transition-all duration-200
            focus-visible:outline-none focus-visible:ring-2
-           focus-visible:ring-indigo-500 focus-visible:ring-offset-2;
+           focus-visible:ring-emerald-500 focus-visible:ring-offset-2;
   }
 
   /* Secondary / outline CTA */
@@ -157,14 +157,14 @@
            hover:bg-gray-50 dark:hover:bg-gray-800
            transition-all duration-200
            focus-visible:outline-none focus-visible:ring-2
-           focus-visible:ring-indigo-500 focus-visible:ring-offset-2;
+           focus-visible:ring-emerald-500 focus-visible:ring-offset-2;
   }
 
   /* Section badge pill */
   .section-badge {
     @apply inline-block text-xs font-bold uppercase tracking-widest
-           text-indigo-600 dark:text-indigo-400
-           bg-indigo-50 dark:bg-indigo-900/40
+           text-emerald-600 dark:text-emerald-400
+           bg-emerald-50 dark:bg-emerald-900/40
            px-3 py-1 rounded-full mb-3;
   }
 
@@ -193,13 +193,13 @@
            bg-gray-50 dark:bg-gray-800
            text-gray-900 dark:text-white
            placeholder-gray-400 dark:placeholder-gray-500
-           focus:outline-none focus:ring-2 focus:ring-indigo-500
+           focus:outline-none focus:ring-2 focus:ring-emerald-500
            transition;
   }
 
   /* Chat bubble – user */
   .chat-bubble-user {
-    @apply bg-indigo-600 text-white rounded-2xl rounded-br-none px-4 py-3 text-sm;
+    @apply bg-emerald-600 text-white rounded-2xl rounded-br-none px-4 py-3 text-sm;
   }
 
   /* Chat bubble – AI */

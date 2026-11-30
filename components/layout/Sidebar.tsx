@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
@@ -20,7 +20,6 @@ import {
   LogOut,
   ChevronLeft,
   ChevronRight,
-  GraduationCap,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -48,21 +47,21 @@ export function Sidebar({ className }: SidebarProps) {
   return (
     <aside
       className={cn(
-        "relative flex flex-col border-r bg-card transition-all duration-300",
+        "relative flex flex-col border-r border-emerald-900 bg-[#082f2a] text-white shadow-2xl shadow-emerald-950/10 transition-all duration-300",
         collapsed ? "w-16" : "w-64",
         className
       )}
     >
       {/* Logo */}
-      <div className="flex h-16 items-center border-b px-4">
+      <div className="flex h-[4.5rem] items-center border-b border-white/10 px-4">
         <Link href="/dashboard" className="flex items-center gap-2">
-          <GraduationCap className="h-8 w-8 text-primary" />
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-sm font-black text-emerald-950 shadow-lg shadow-emerald-950/20" lang="ti" aria-hidden>ት</span>
           {!collapsed && (
             <div className="flex flex-col">
-              <span className="font-bold text-lg leading-tight">
+              <span className="text-lg font-black leading-tight text-white">
                 {siteConfig.shortName}
               </span>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-xs text-emerald-100/55">
                 by {siteConfig.organization}
               </span>
             </div>
@@ -76,7 +75,7 @@ export function Sidebar({ className }: SidebarProps) {
           {siteConfig.sidebarNav.map((section) => (
             <div key={section.title}>
               {!collapsed && (
-                <h4 className="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <h4 className="mb-2 px-2 text-[11px] font-bold uppercase tracking-[.18em] text-emerald-100/45">
                   {section.title}
                 </h4>
               )}
@@ -90,10 +89,10 @@ export function Sidebar({ className }: SidebarProps) {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+                        "flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all",
                         isActive
-                          ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                          ? "bg-emerald-300 text-emerald-950 shadow-sm"
+                          : "text-emerald-50/65 hover:bg-white/10 hover:text-white"
                       )}
                       title={collapsed ? item.title : undefined}
                     >
@@ -109,18 +108,18 @@ export function Sidebar({ className }: SidebarProps) {
       </ScrollArea>
 
       {/* User section */}
-      <div className="border-t p-4">
+      <div className="border-t border-white/10 p-4">
         {!collapsed && user && (
-          <div className="mb-3 truncate text-sm">
-            <p className="font-medium truncate">{user.email}</p>
-            <p className="text-xs text-muted-foreground">Student</p>
+          <div className="mb-3 truncate rounded-xl bg-white/[.06] p-3 text-sm">
+            <p className="truncate font-semibold text-white">{user.email}</p>
+            <p className="text-xs text-emerald-100/55">Student</p>
           </div>
         )}
         <Button
           variant="ghost"
           size={collapsed ? "icon" : "default"}
           onClick={() => signOut()}
-          className={cn("w-full", collapsed ? "justify-center" : "justify-start")}
+          className={cn("w-full text-emerald-100/70 hover:bg-red-500/15 hover:text-red-200", collapsed ? "justify-center" : "justify-start")}
         >
           <LogOut className="h-4 w-4" />
           {!collapsed && <span className="ml-2">Sign Out</span>}
@@ -132,7 +131,7 @@ export function Sidebar({ className }: SidebarProps) {
         variant="ghost"
         size="icon"
         onClick={() => setCollapsed(!collapsed)}
-        className="absolute -right-3 top-20 h-6 w-6 rounded-full border bg-background shadow-sm"
+        className="absolute -right-3 top-24 h-7 w-7 rounded-full border border-emerald-200 bg-white text-emerald-800 shadow-md hover:bg-emerald-50 dark:bg-emerald-950 dark:text-emerald-200"
       >
         {collapsed ? (
           <ChevronRight className="h-3 w-3" />

@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {
-  GraduationCap,
   Mail,
   Github,
   Twitter,
@@ -11,7 +10,7 @@ import {
   Linkedin,
   Globe,
   ArrowUp,
-  CheckCircle2,
+
   ExternalLink,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -27,7 +26,12 @@ const TERNAFIT_PROJECTS = [
   {
     name: "Tigray.Ternafit",
     href: "https://tigray.ternafit.org",
-    desc: "Tigray community hub",
+    desc: "Tigray community platform",
+  },
+  {
+    name: "Connect.Ternafit",
+    href: "https://connect.ternafit.org",
+    desc: "Connection platform",
   },
   {
     name: "Tutor.Ternafit",
@@ -42,49 +46,6 @@ const SOCIALS = [
   { Icon: Facebook, href: "https://facebook.com/ternafit",       label: "Facebook" },
   { Icon: Linkedin, href: "https://linkedin.com/company/ternafit", label: "LinkedIn" },
 ] as const;
-
-// ─── Newsletter sub-form ───────────────────────────────────────────────────────
-function NewsletterForm() {
-  const [email, setEmail]       = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    // TODO: wire to real newsletter API
-    setSubscribed(true);
-    setEmail("");
-  };
-
-  if (subscribed) {
-    return (
-      <div className="flex items-center gap-2 text-green-400 text-sm font-medium">
-        <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
-        Subscribed! Thank you.
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
-      <input
-        type="email"
-        required
-        placeholder="your@email.com"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className="flex-1 px-3 py-2 text-sm rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 min-w-0"
-        aria-label="Email address for newsletter"
-      />
-      <button
-        type="submit"
-        className="px-4 py-2 text-sm rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-500 transition flex-shrink-0"
-      >
-        Subscribe
-      </button>
-    </form>
-  );
-}
 
 // ─── Auth-dependent account links ─────────────────────────────────────────────
 // Rendered only after mount to avoid SSR hydration mismatch.
@@ -132,34 +93,28 @@ export default function Footer() {
         {/* ── Brand + Newsletter ── */}
         <div className="lg:col-span-4">
           <Link href="/" className="inline-flex items-center gap-2 group mb-4">
-            <GraduationCap className="h-7 w-7 text-indigo-400 group-hover:text-indigo-300 transition" />
-            <span className="text-xl font-bold text-white group-hover:text-indigo-200 transition">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-600 text-sm font-black text-white" lang="ti" aria-hidden>ት</span>
+            <span className="text-xl font-bold text-white group-hover:text-emerald-200 transition">
               {siteConfig.name}
             </span>
           </Link>
 
           <p className="text-sm leading-relaxed mb-1">
-            AI-powered learning for Tigrinya students — curriculum-aligned,
-            offline-ready, and free forever.
+            Bilingual AI learning for Tigray students — curriculum-aligned,
+            offline-ready, and free to use.
           </p>
-          <p className="text-xs text-gray-600 mb-6">
+          <p className="text-xs text-gray-400 mb-6">
             A{" "}
             <a
               href="https://ternafit.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-indigo-500 hover:text-indigo-400 transition"
+              className="text-emerald-500 hover:text-emerald-400 transition"
             >
               {siteConfig.organization}
             </a>{" "}
             project
           </p>
-
-          {/* Newsletter */}
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">
-            Newsletter
-          </p>
-          <NewsletterForm />
 
           {/* Social icons */}
           <div className="flex gap-3 mt-6">
@@ -170,7 +125,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="h-9 w-9 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-indigo-600 hover:text-white transition"
+                className="h-9 w-9 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-600 hover:text-white transition"
               >
                 <Icon className="h-4 w-4" />
               </a>
@@ -180,16 +135,15 @@ export default function Footer() {
 
         {/* ── Learn ── */}
         <div className="lg:col-span-2">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Learn</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-gray-300 mb-4">Learn</p>
           <ul className="space-y-2.5 text-sm">
             {[
-              { label: "Dashboard",    href: "/dashboard" },
-              { label: "Lessons",      href: "/lessons" },
-              { label: "AI Tutor Chat",href: "/demo" },
-              { label: "Exercises",    href: "/lessons" },
-              { label: "Progress",     href: "/dashboard" },
+              { label: "Lessons",       href: "/lessons" },
+              { label: "Try the tutor", href: "/demo" },
+              { label: "AI Tutor Chat", href: "/chat" },
+              { label: "Dashboard",     href: "/dashboard" },
             ].map(({ label, href }) => (
-              <li key={href}>
+              <li key={label}>
                 <Link href={href} className="hover:text-white transition">
                   {label}
                 </Link>
@@ -200,7 +154,7 @@ export default function Footer() {
 
         {/* ── Account (hydration-safe) ── */}
         <div className="lg:col-span-2">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Account</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-gray-300 mb-4">Account</p>
           <ul className="space-y-2.5 text-sm">
             <AccountLinks />
           </ul>
@@ -208,7 +162,7 @@ export default function Footer() {
 
         {/* ── Ternafit Projects ── */}
         <div className="lg:col-span-2">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">
+          <p className="text-xs font-bold uppercase tracking-widest text-gray-300 mb-4">
             Ternafit Projects
           </p>
           <ul className="space-y-3 text-sm">
@@ -225,7 +179,7 @@ export default function Footer() {
                     <div className="text-gray-300 group-hover:text-white transition font-medium">
                       {p.name}
                     </div>
-                    <div className="text-xs text-gray-600 group-hover:text-gray-400 transition">
+                    <div className="text-xs text-gray-400 group-hover:text-gray-300 transition">
                       {p.desc}
                     </div>
                   </div>
@@ -237,14 +191,14 @@ export default function Footer() {
 
         {/* ── Contact ── */}
         <div className="lg:col-span-2">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Contact</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-gray-300 mb-4">Contact</p>
           <ul className="space-y-3 text-sm">
             <li>
               <a
                 href={`mailto:${siteConfig.supportEmail}`}
                 className="flex items-center gap-2 hover:text-white transition"
               >
-                <Mail className="h-4 w-4 text-indigo-400 flex-shrink-0" />
+                <Mail className="h-4 w-4 text-emerald-400 flex-shrink-0" />
                 {siteConfig.supportEmail}
               </a>
             </li>
@@ -255,7 +209,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-white transition"
               >
-                <Globe className="h-4 w-4 text-indigo-400 flex-shrink-0" />
+                <Globe className="h-4 w-4 text-emerald-400 flex-shrink-0" />
                 tutor.ternafit.org
               </a>
             </li>
@@ -275,14 +229,14 @@ export default function Footer() {
       {/* ── Bottom bar ── */}
       <div className="border-t border-gray-800">
         <div className="container mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-          <p className="text-gray-600 text-center md:text-left text-xs">
+          <p className="text-gray-400 text-center md:text-left text-xs">
             © {new Date().getFullYear()}{" "}
             <span className="text-gray-400 font-medium">{siteConfig.name}</span> by{" "}
             <a
               href="https://ternafit.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-indigo-400 hover:text-indigo-300 transition"
+              className="text-emerald-400 hover:text-emerald-300 transition"
             >
               {siteConfig.organization}
             </a>
@@ -291,7 +245,7 @@ export default function Footer() {
 
           <div className="flex items-center gap-4">
             <span
-              className="text-indigo-500 font-semibold text-xs"
+              className="text-emerald-500 font-semibold text-xs"
               lang="ti"
               aria-label="For the people of Tigray, education"
             >
@@ -299,7 +253,7 @@ export default function Footer() {
             </span>
             <button
               onClick={scrollToTop}
-              className="h-8 w-8 rounded-full bg-gray-800 hover:bg-indigo-600 transition flex items-center justify-center"
+              className="h-8 w-8 rounded-full bg-gray-800 hover:bg-emerald-600 transition flex items-center justify-center"
               aria-label="Scroll back to top"
             >
               <ArrowUp className="h-3.5 w-3.5 text-white" />

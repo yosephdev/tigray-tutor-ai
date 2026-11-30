@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/LocaleLink";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  GraduationCap,
   Menu,
   X,
   Sun,
@@ -61,7 +60,8 @@ function ThemeCycler() {
 }
 
 // ─── Language switcher ─────────────────────────────────────────────────────────
-function LanguageSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+// eslint-disable-next-line no-unused-vars
+function LanguageSwitcher({ lang, setLang }: { lang: Lang; setLang: (value: Lang) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -106,7 +106,7 @@ function LanguageSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) =>
                 onClick={() => { setLang(opt.value); setOpen(false); }}
                 className={`w-full text-left px-4 py-2.5 text-sm transition ${
                   lang === opt.value
-                    ? "text-indigo-600 dark:text-indigo-400 font-semibold bg-indigo-50 dark:bg-indigo-900/30"
+                    ? "text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-900/30"
                     : "text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
                 }`}
               >
@@ -123,20 +123,15 @@ function LanguageSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) =>
 // ─── Main Navbar ───────────────────────────────────────────────────────────────
 export default function Navbar() {
   const pathname   = usePathname();
+  const router = useRouter();
   const { user }   = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled,   setScrolled]   = useState(false);
-  const [lang,       setLang]       = useState<Lang>("en");
-
-  // Persist language preference
-  useEffect(() => {
-    const stored = localStorage.getItem("tt-lang") as Lang | null;
-    if (stored === "en" || stored === "ti") setLang(stored);
-  }, []);
+  const lang: Lang = pathname.startsWith("/ti") ? "ti" : "en";
 
   const handleSetLang = (l: Lang) => {
-    setLang(l);
-    localStorage.setItem("tt-lang", l);
+    const localeFreePath = pathname.replace(/^\/(en|ti)(?=\/|$)/, "") || "/";
+    router.replace(`/${l}${localeFreePath === "/" ? "" : localeFreePath}`);
   };
 
   // Scroll shadow
@@ -182,7 +177,7 @@ export default function Navbar() {
               className="flex items-center gap-2 group"
               aria-label={siteConfig.name + " home"}
             >
-              <GraduationCap className="h-7 w-7 text-indigo-600 dark:text-indigo-400 flex-shrink-0 group-hover:scale-105 transition-transform" />
+              <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-gradient-to-br from-emerald-600 to-cyan-600 text-sm font-black text-white shadow-sm transition-transform group-hover:scale-105" lang="ti" aria-hidden>ት</span>
               <span className="font-bold text-lg text-gray-900 dark:text-white hidden sm:block">
                 {siteConfig.shortName}
               </span>
@@ -197,7 +192,7 @@ export default function Navbar() {
                   aria-current={isActive(link.href) ? "page" : undefined}
                   className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive(link.href)
-                      ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30"
+                      ? "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30"
                       : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
                   }`}
                 >
@@ -216,7 +211,7 @@ export default function Navbar() {
                 {user ? (
                   <Link
                     href="/dashboard"
-                    className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition"
+                    className="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"
                   >
                     {lang === "ti" ? "ዳሽቦርድ" : "Dashboard"}
                   </Link>
@@ -230,7 +225,7 @@ export default function Navbar() {
                     </Link>
                     <Link
                       href="/auth/signup"
-                      className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm shadow-indigo-200 dark:shadow-none"
+                      className="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm shadow-emerald-200 dark:shadow-none"
                     >
                       {lang === "ti" ? "ጀምር" : "Get Started"}
                     </Link>
@@ -278,7 +273,7 @@ export default function Navbar() {
           {/* Panel header */}
           <div className="flex items-center justify-between px-5 h-16 border-b border-gray-100 dark:border-gray-800 flex-shrink-0">
             <div className="flex items-center gap-2">
-              <GraduationCap className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+              <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-emerald-600 to-cyan-600 text-xs font-black text-white" lang="ti" aria-hidden>ት</span>
               <span className="font-bold text-gray-900 dark:text-white text-sm">
                 {siteConfig.shortName}
               </span>
@@ -301,7 +296,7 @@ export default function Navbar() {
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={`flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                   isActive(link.href)
-                    ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30"
+                    ? "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30"
                     : "text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800"
                 }`}
               >
@@ -315,7 +310,7 @@ export default function Navbar() {
             {user ? (
               <Link
                 href="/dashboard"
-                className="block w-full text-center px-4 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition text-sm"
+                className="block w-full text-center px-4 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition text-sm"
               >
                 {lang === "ti" ? "ዳሽቦርድ" : "Dashboard"}
               </Link>
@@ -323,7 +318,7 @@ export default function Navbar() {
               <>
                 <Link
                   href="/auth/signup"
-                  className="block w-full text-center px-4 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition text-sm"
+                  className="block w-full text-center px-4 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition text-sm"
                 >
                   {lang === "ti" ? "ጀምር" : "Get Started"}
                 </Link>

@@ -1,11 +1,11 @@
 {
-  "name": "Ternafit",
-  "short_name": "Ternafit",
+  "name": "Tigray Tutor AI",
+  "short_name": "Tigray Tutor",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#eaeef1",
-  "theme_color": "#ffffff",
+  "background_color": "#fbfdfb",
+  "theme_color": "#059669",
   "icons": [
     {
       "src": "/pwa-192x192.png",

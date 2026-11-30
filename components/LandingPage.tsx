@@ -1,7 +1,7 @@
 
 'use client';
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { BookOpen, Brain, Globe, Users, Zap, Shield, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth/AuthProvider';
@@ -14,7 +14,7 @@ export function LandingPage() {
   const t = useTranslations('landingPage');
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-emerald-100 dark:from-gray-900 dark:to-gray-800">
       {/* Header */}
       <header className="container mx-auto px-4 py-6">
         <nav className="flex justify-between items-center">

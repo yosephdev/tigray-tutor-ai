@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { GraduationCap, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -20,7 +20,7 @@ export default function TermsOfServicePage() {
               className="flex items-center space-x-2"
               aria-label="Home"
             >
-              <GraduationCap className="h-7 w-7 text-indigo-600 dark:text-indigo-400" />
+              <GraduationCap className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
               <span className="text-xl font-bold text-gray-900 dark:text-white">
                 {siteConfig.name}
               </span>
@@ -173,7 +173,7 @@ export default function TermsOfServicePage() {
             </h2>
             <p className="text-gray-600 dark:text-gray-300">
               Your use of the Service is also governed by our{" "}
-              <Link href="/privacy" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+              <Link href="/privacy" className="text-emerald-600 dark:text-emerald-400 hover:underline">
                 Privacy Policy
               </Link>
               , which describes how we collect, use, and protect your information.
@@ -270,13 +270,13 @@ export default function TermsOfServicePage() {
               <p className="text-gray-700 dark:text-gray-300">
                 <strong>{siteConfig.name}</strong><br />
                 {siteConfig.organization}<br />
-                Email: <a href={`mailto:${siteConfig.supportEmail}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">{siteConfig.supportEmail}</a><br />
-                Website: <a href={siteConfig.url} className="text-indigo-600 dark:text-indigo-400 hover:underline">{siteConfig.url}</a>
+                Email: <a href={`mailto:${siteConfig.supportEmail}`} className="text-emerald-600 dark:text-emerald-400 hover:underline">{siteConfig.supportEmail}</a><br />
+                Website: <a href={siteConfig.url} className="text-emerald-600 dark:text-emerald-400 hover:underline">{siteConfig.url}</a>
               </p>
             </div>
           </section>
 
-          <section className="mt-12 p-6 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg">
+          <section className="mt-12 p-6 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg">
             <p className="text-gray-700 dark:text-gray-300 text-center">
               By using {siteConfig.name}, you acknowledge that you have read, understood, and agree 
               to be bound by these Terms of Service.

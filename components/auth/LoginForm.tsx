@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -42,18 +42,19 @@ export function LoginForm() {
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto">
-      <CardHeader>
-        <CardTitle>Sign In</CardTitle>
+    <Card className="mx-auto w-full max-w-md overflow-hidden border-emerald-900/10 bg-white/90 shadow-2xl shadow-emerald-950/10 backdrop-blur dark:border-emerald-100/10 dark:bg-gray-900/90">
+      <CardHeader className="border-b border-emerald-900/10 bg-gradient-to-br from-emerald-50 to-cyan-50/60 p-7 dark:border-emerald-100/10 dark:from-emerald-950/40 dark:to-cyan-950/20">
+        <CardTitle className="text-2xl font-black">Sign in to your learning space</CardTitle>
         <CardDescription>Enter your credentials to access Tigray Tutor</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-7">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input
               id="email"
               type="email"
+              placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -71,12 +72,13 @@ export function LoginForm() {
             <Input
               id="password"
               type="password"
+              placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
           </div>
-          <Button type="submit" className="w-full" disabled={isLoading}>
+          <Button type="submit" className="w-full shadow-lg shadow-emerald-200 dark:shadow-none" disabled={isLoading}>
             {isLoading ? 'Signing in...' : 'Sign In'}
           </Button>
         </form>
@@ -90,7 +92,7 @@ export function LoginForm() {
             </span>
           </div>
         </div>
-        <Button variant="outline" className="w-full" onClick={handleGoogleSignIn}>
+        <Button variant="outline" className="w-full border-emerald-900/15 hover:border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30" onClick={handleGoogleSignIn}>
           Sign in with Google
         </Button>
       </CardContent>

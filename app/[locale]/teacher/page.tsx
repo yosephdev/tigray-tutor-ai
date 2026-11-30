@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -46,8 +46,8 @@ export default function TeacherDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#f6faf8] dark:bg-[#07110f]">
+        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-emerald-600 to-cyan-600 text-lg font-black text-white shadow-xl" lang="ti">ት</div>
       </div>
     );
   }
@@ -77,10 +77,10 @@ export default function TeacherDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-muted/30">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_80%_0%,rgba(16,185,129,.09),transparent_28%),#f6faf8] dark:bg-[radial-gradient(circle_at_80%_0%,rgba(16,185,129,.08),transparent_28%),#07110f]">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-40 border-b border-emerald-900/10 bg-white/80 shadow-sm shadow-emerald-950/[.03] backdrop-blur-xl dark:border-emerald-100/10 dark:bg-[#07110f]/80">
+        <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-4">
             <Link href="/teacher" className="flex items-center gap-2">
               <GraduationCap className="h-6 w-6 text-primary" />
@@ -105,10 +105,10 @@ export default function TeacherDashboard() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-8 space-y-8">
+      <main className="container mx-auto space-y-8 px-4 py-8 lg:py-10">
         {/* Welcome */}
         <div>
-          <h1 className="text-3xl font-bold">
+          <h1 className="text-3xl font-black tracking-tight text-gray-950 dark:text-white">
             Welcome back{user?.displayName ? `, ${user.displayName}` : ""}!
           </h1>
           <p className="text-muted-foreground mt-1">
@@ -169,10 +169,10 @@ export default function TeacherDashboard() {
           <div className="grid gap-4 md:grid-cols-3">
             {quickActions.map((action) => (
               <Link key={action.href} href={action.href}>
-                <Card className="h-full hover:shadow-md transition-all hover:border-primary/50 cursor-pointer">
+                <Card className="h-full cursor-pointer transition-all hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-950/5">
                   <CardHeader>
                     <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-lg bg-primary/10">
+                      <div className="rounded-xl bg-emerald-50 p-2.5 dark:bg-emerald-950/40">
                         <action.icon className={`h-5 w-5 ${action.color}`} />
                       </div>
                       <div>

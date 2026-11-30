@@ -1,94 +1,57 @@
+import { GoogleGenerativeAI, type GenerativeModel } from "@google/generative-ai";
 
-import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from '@google/generative-ai';
+// .env.example documents GOOGLE_GEMINI_API_KEY; GEMINI_API_KEY is accepted for older deployments.
+const GEMINI_API_KEY = process.env.GOOGLE_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = 'gemini-flash-latest';
-
-let genAI: GoogleGenerativeAI;
-
-if (GEMINI_API_KEY) {
-    try {
-        genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-        console.log('✅ Gemini AI Client initialized successfully');
-    } catch (error) {
-        console.error('Error initializing Gemini AI Client:', error);
-    }
-} else {
-    console.warn('⚠️ Gemini API Key not found, AI features will be disabled.');
-}
+const TUTOR_INSTRUCTIONS = `You are Tigray Tutor, a patient, encouraging tutor for students in Tigray (Grades 1-12), part of the Ternafit platform.
+- Reply in the language the student writes in. If they write in Tigrinya (ትግርኛ), reply in clear Tigrinya using Ge'ez script; if in English, reply in simple English.
+- Explain step by step, use short paragraphs and concrete everyday examples, and check understanding with a short follow-up question.
+- For homework or exam problems, guide the student toward the answer instead of only giving it.
+- Keep content age-appropriate. If you are unsure about a fact, say so.`;
 
 class AIClient {
-    private model: any;
+  private model: GenerativeModel | null = null;
 
-    constructor() {
-        if (genAI) {
-            this.model = genAI.getGenerativeModel({ model: GEMINI_MODEL });
-        }
+  private getModel(): GenerativeModel {
+    if (this.model) return this.model;
+    if (!GEMINI_API_KEY) {
+      throw new Error("AI service is not configured. Please try again later.");
     }
+    this.model = new GoogleGenerativeAI(GEMINI_API_KEY).getGenerativeModel({
+      model: GEMINI_MODEL,
+      systemInstruction: TUTOR_INSTRUCTIONS,
+    });
+    return this.model;
+  }
 
-    private async generateWithRetry(prompt: string, model: any) {
-        if (!model) {
-            throw new Error('AI model not initialized. Check API Key.');
-        }
-
-        try {
-            const result = await model.generateContent(prompt);
-            const response = await result.response;
-            return response.text();
-        } catch (error: any) {
-            console.error(`Error with model:`, error);
-            if (error.message.includes('429') || error.message.includes('503')) {
-                throw new Error('AI service is currently overloaded. Please try again later.');
-            }
-            throw new Error('Failed to get response from AI');
-        }
+  private async generate(parts: Parameters<GenerativeModel["generateContent"]>[0]) {
+    try {
+      const result = await this.getModel().generateContent(parts);
+      return result.response.text();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error("Gemini request failed:", message);
+      if (/429|503|quota|overloaded/i.test(message)) {
+        throw new Error("AI service is currently overloaded. Please try again later.");
+      }
+      throw new Error("Failed to get a response from the AI tutor.");
     }
+  }
 
-    async generateResponse(prompt: string): Promise<string> {
-        return this.generateWithRetry(prompt, this.model);
-    }
+  tutor(question: string) {
+    return this.generate(question);
+  }
 
-    async translate(text: string, targetLanguage: string): Promise<string> {
-        const prompt = `Translate the following text to ${targetLanguage}: "${text}"`;
-        return this.generateWithRetry(prompt, this.model);
-    }
-    
-    async analyzeImage(imageDataBase64: string, prompt: string): Promise<string> {
-        if (!this.model) {
-            throw new Error('Vision model not initialized. Check API Key.');
-        }
+  translate(text: string, targetLanguage: string) {
+    return this.generate(
+      `Translate the following text to ${targetLanguage}. Reply with the translation only.\n\n${text}`
+    );
+  }
 
-        const imagePart = {
-            inlineData: {
-                data: imageDataBase64,
-                mimeType: "image/jpeg",
-            },
-        };
-
-        try {
-            const result = await this.model.generateContent([prompt, imagePart]);
-            const response = await result.response;
-            return response.text();
-        } catch (error: any) {
-            console.error('Error analyzing image:', error);
-            throw new Error('Failed to analyze image');
-        }
-    }
-    
-    async testModels() {
-        if (!genAI) return;
-        console.log(`Testing Gemini API with key: ${GEMINI_API_KEY?.substring(0, 10)}...`);
-
-        try {
-            console.log(`Testing model: ${GEMINI_MODEL}`);
-            await this.generateWithRetry('Hello', this.model);
-        } catch (error: any) {
-            console.error(`Model ${GEMINI_MODEL} failed:`, error.message);
-        }
-    }
+  analyzeImage(imageDataBase64: string, prompt: string, mimeType = "image/jpeg") {
+    return this.generate([prompt, { inlineData: { data: imageDataBase64, mimeType } }]);
+  }
 }
 
 export const aiClient = new AIClient();
-if (process.env.NODE_ENV === 'development') {
-    aiClient.testModels();
-}

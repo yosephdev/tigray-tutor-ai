@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {
   Send,
   Mic,
@@ -93,8 +93,8 @@ function getSimulatedResponse(input: string): string {
 function TypingIndicator() {
   return (
     <div className="flex items-end gap-3">
-      <div className="h-8 w-8 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center flex-shrink-0">
-        <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+      <div className="h-8 w-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center flex-shrink-0">
+        <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
       </div>
       <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl rounded-bl-none px-4 py-3 flex gap-1 items-center">
         {[0, 1, 2].map((i) => (
@@ -117,8 +117,8 @@ function MessageBubble({ msg }: { msg: Message }) {
       <div
         className={`h-8 w-8 rounded-full flex items-center justify-center flex-shrink-0 ${
           isUser
-            ? "bg-indigo-600 text-white"
-            : "bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400"
+            ? "bg-emerald-600 text-white"
+            : "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400"
         }`}
       >
         {isUser ? <User className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
@@ -126,7 +126,7 @@ function MessageBubble({ msg }: { msg: Message }) {
       <div
         className={`max-w-[78%] px-4 py-3 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
           isUser
-            ? "bg-indigo-600 text-white rounded-br-none"
+            ? "bg-emerald-600 text-white rounded-br-none"
             : "bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-800 dark:text-gray-100 rounded-bl-none"
         }`}
       >
@@ -177,7 +177,7 @@ function PdfUploadModal({ onClose }: { onClose: () => void }) {
         </div>
 
         <div
-          className="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl p-8 text-center mb-5 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-600 transition"
+          className="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl p-8 text-center mb-5 cursor-pointer hover:border-emerald-400 dark:hover:border-emerald-600 transition"
           onClick={() => fileRef.current?.click()}
           role="button"
           tabIndex={0}
@@ -187,7 +187,7 @@ function PdfUploadModal({ onClose }: { onClose: () => void }) {
           <Upload className="h-10 w-10 mx-auto text-gray-400 mb-3" />
           <p className="text-gray-500 dark:text-gray-400 text-sm">
             Drag & drop your PDF here or{" "}
-            <span className="text-indigo-600 dark:text-indigo-400 font-medium">browse</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-medium">browse</span>
           </p>
           <p className="text-xs text-gray-400 mt-1">Supports: PDF, up to 20 MB</p>
           <input
@@ -204,11 +204,11 @@ function PdfUploadModal({ onClose }: { onClose: () => void }) {
           <div className="mb-4">
             <div className="flex justify-between text-xs mb-1.5">
               <span className="text-gray-500 dark:text-gray-400">Uploading…</span>
-              <span className="text-indigo-600 dark:text-indigo-400 font-medium">{progress}%</span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-medium">{progress}%</span>
             </div>
             <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
               <div
-                className="h-full bg-indigo-600 rounded-full transition-all duration-200"
+                className="h-full bg-emerald-600 rounded-full transition-all duration-200"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -223,7 +223,7 @@ function PdfUploadModal({ onClose }: { onClose: () => void }) {
 
         <button
           onClick={onClose}
-          className="w-full px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition text-sm"
+          className="w-full px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition text-sm"
         >
           Done
         </button>
@@ -305,8 +305,8 @@ export default function DemoPage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </Link>
-        <div className="h-8 w-8 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center">
-          <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+        <div className="h-8 w-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center">
+          <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="font-semibold text-sm text-gray-900 dark:text-white">Tigray Tutor AI</div>
@@ -323,7 +323,7 @@ export default function DemoPage() {
           </button>
           <Link
             href="/auth/signup"
-            className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition"
+            className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition"
           >
             Sign Up Free
           </Link>
@@ -351,7 +351,7 @@ export default function DemoPage() {
                 <button
                   key={q}
                   onClick={() => send(q)}
-                  className="px-3 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                  className="px-3 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-300 hover:border-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition"
                 >
                   {q}
                 </button>
@@ -382,7 +382,7 @@ export default function DemoPage() {
               onKeyDown={handleKeyDown}
               placeholder="Ask anything in Tigrinya or English… (Enter to send)"
               rows={1}
-              className="w-full resize-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-400 dark:placeholder-gray-500 max-h-36 overflow-y-auto"
+              className="w-full resize-none rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 placeholder-gray-400 dark:placeholder-gray-500 max-h-36 overflow-y-auto"
               style={{ lineHeight: "1.5" }}
               aria-label="Chat input"
             />
@@ -391,7 +391,7 @@ export default function DemoPage() {
           <button
             onClick={() => send(input)}
             disabled={!input.trim() || typing}
-            className="h-10 w-10 flex-shrink-0 rounded-xl flex items-center justify-center bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            className="h-10 w-10 flex-shrink-0 rounded-xl flex items-center justify-center bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed transition"
             aria-label="Send message"
           >
             <Send className="h-4 w-4" />
@@ -399,7 +399,7 @@ export default function DemoPage() {
         </div>
         <p className="text-center text-xs text-gray-400 dark:text-gray-600 mt-2">
           Demo mode — responses are simulated.{" "}
-          <Link href="/auth/signup" className="text-indigo-500 hover:underline">
+          <Link href="/auth/signup" className="text-emerald-500 hover:underline">
             Sign up for full AI access.
           </Link>
         </p>

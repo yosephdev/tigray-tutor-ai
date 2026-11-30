@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {
   Sun,
   Moon,
@@ -98,8 +98,8 @@ function Toggle({
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
-        checked ? "bg-indigo-600" : "bg-gray-200 dark:bg-gray-700"
+      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
+        checked ? "bg-emerald-600" : "bg-gray-200 dark:bg-gray-700"
       }`}
     >
       <span
@@ -213,8 +213,8 @@ export default function SettingsPage() {
                 aria-label={`${label} theme`}
                 className={`flex flex-col items-center gap-2 py-3 rounded-xl border text-xs font-medium transition ${
                   mounted && theme === value
-                    ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400"
-                    : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-indigo-300 dark:hover:border-indigo-700"
+                    ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400"
+                    : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-emerald-300 dark:hover:border-emerald-700"
                 }`}
               >
                 <Icon className="h-5 w-5" />
@@ -241,7 +241,7 @@ export default function SettingsPage() {
                 aria-pressed={lang === opt.value}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                   lang === opt.value
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-emerald-600 text-white"
                     : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
                 }`}
               >
@@ -279,7 +279,7 @@ export default function SettingsPage() {
               <HardDrive className="h-4 w-4 text-gray-500" />
               Downloaded Lessons
             </p>
-            <button className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+            <button className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold hover:underline">
               Download More
             </button>
           </div>
@@ -332,13 +332,13 @@ export default function SettingsPage() {
             icon: User,
             label: "Edit Profile",
             sub: "Name, photo, grade level",
-            href: "/profile",
+            href: "/settings",
           },
           {
             icon: Lock,
             label: "Change Password",
             sub: "Update your login password",
-            href: "/auth/reset-password",
+            href: "/auth/forgot-password",
           },
         ].map(({ icon: Icon, label, sub, href }) => (
           <Link
@@ -406,7 +406,7 @@ export default function SettingsPage() {
         <Button
           onClick={handleSave}
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition text-sm disabled:opacity-60"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition text-sm disabled:opacity-60"
         >
           {saveConfirm ? (
             <><CheckCircle2 className="h-4 w-4" /> Saved!</>

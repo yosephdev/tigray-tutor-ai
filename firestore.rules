@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Security rules for Tigray Tutor AI.
-// Server routes use the Admin SDK and bypass these rules; they apply to the browser only.
+// All Firestore access comes from the browser, so these rules are the only gatekeeper.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -14,20 +14,33 @@ service cloud.firestore {
     function isTeacher() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && role() in ['teacher', 'admin']; }
 
     // User profiles. Students may create and edit their own profile, but can never
-    // grant themselves a role or points (points are awarded by the server).
+    // grant themselves a role, and points can only go up by exactly one per write
+    // (one point per tutor answer).
+    function pointsStepOk() {
+      return request.resource.data.points == resource.data.get('points', 0) + 1;
+    }
     match /users/{uid} {
       allow read: if isSelf(uid) || isTeacher();
       allow create: if isSelf(uid)
         && request.resource.data.get('role', 'student') == 'student'
-        && !('points' in request.resource.data);
-      allow update: if (isSelf(uid)
-          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'points', 'isActive']))
-        || isAdmin();
+        && request.resource.data.get('points', 1) == 1;
+      allow update: if isAdmin()
+        || (isSelf(uid)
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'isActive'])
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['points']) || pointsStepOk()));
       allow delete: if isAdmin();
 
-      // Chat history is written and read only by the server (Admin SDK).
+      // Chat history: each student reads and adds only their own messages.
       match /messages/{messageId} {
-        allow read, write: if false;
+        allow read, delete: if isSelf(uid);
+        allow create: if isSelf(uid)
+          && request.resource.data.keys().hasOnly(['content', 'isUser', 'timestamp', 'type'])
+          && request.resource.data.content is string
+          && request.resource.data.content.size() <= 20000
+          && request.resource.data.isUser is bool
+          && request.resource.data.timestamp is int
+          && request.resource.data.type in ['text', 'image'];
+        allow update: if false;
       }
     }
 

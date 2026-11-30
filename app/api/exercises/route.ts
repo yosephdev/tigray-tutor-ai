@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { aiClient } from "@/lib/ai-client";
-import { chatService } from "@/lib/chat-service";
 import { getVerifiedUid } from "@/lib/verify-request";
 
 // ~3 MB image once base64-decoded; keeps requests under the 4.5 MB function body limit.
@@ -17,6 +16,9 @@ const inputSchema = z.object({
     .optional(),
 });
 
+// AI tutor endpoint. Only signed-in students may use it (protects the Gemini quota).
+// Chat history and points are saved by the browser into Firestore under the
+// student's own account, guarded by firestore.rules.
 export async function POST(req: Request) {
   const userId = await getVerifiedUid(req);
   if (!userId) {
@@ -29,8 +31,8 @@ export async function POST(req: Request) {
   }
   const { userMessage, actionType, imageData, imageMimeType } = parsed.data;
 
-  let response: string;
   try {
+    let response: string;
     if (actionType === "translate") {
       response = await aiClient.translate(userMessage, "Tigrinya");
     } else if (actionType === "analyze_image" && imageData) {
@@ -38,45 +40,10 @@ export async function POST(req: Request) {
     } else {
       response = await aiClient.tutor(userMessage);
     }
+    return NextResponse.json({ response });
   } catch (error) {
     const message = error instanceof Error ? error.message : "AI request failed";
     const status = message.includes("overloaded") ? 503 : 502;
     return NextResponse.json({ error: message }, { status });
-  }
-
-  // History is best-effort: a storage failure should not hide the answer.
-  try {
-    const now = Date.now();
-    await chatService.saveMessage(userId, {
-      content: userMessage,
-      isUser: true,
-      timestamp: now,
-      type: imageData ? "image" : "text",
-    });
-    await chatService.saveMessage(userId, {
-      content: response,
-      isUser: false,
-      timestamp: now + 1,
-      type: "text",
-    });
-  } catch (error) {
-    console.error("Failed to save chat history:", error);
-  }
-
-  return NextResponse.json({ response });
-}
-
-export async function GET(req: Request) {
-  const userId = await getVerifiedUid(req);
-  if (!userId) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  try {
-    const messages = await chatService.getMessages(userId);
-    return NextResponse.json(messages.slice(-100));
-  } catch (error) {
-    console.error("Failed to load chat history:", error);
-    return NextResponse.json({ error: "Could not load chat history" }, { status: 500 });
   }
 }

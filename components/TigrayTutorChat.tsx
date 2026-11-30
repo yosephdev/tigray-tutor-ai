@@ -9,6 +9,7 @@ import { useAuth } from '@/components/auth/AuthProvider';
 import { toast } from 'react-hot-toast';
 import { VoiceInput } from '@/utils/voice-input';
 import { Message } from '@/lib/firebase';
+import { awardPoint, loadChatHistory, saveChatMessage } from '@/lib/chat-history';
 
 export function TigrayTutorChat() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -32,18 +33,7 @@ export function TigrayTutorChat() {
 
     const fetchMessages = async () => {
       try {
-        const token = await user.getIdToken();
-        const response = await fetch('/api/exercises', {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch messages');
-        }
-
-        const data = await response.json();
+        const data = await loadChatHistory(user.uid);
         if (data.length === 0) {
           const welcomeMessage: Message = {
             id: '1',
@@ -117,15 +107,14 @@ export function TigrayTutorChat() {
         throw new Error(data.error || `Server error: ${response.status}`);
       }
 
-      // Award points for successful interaction (fire and forget)
-      if (user) {
-        fetch('/api/user/points', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-          },
-        }).catch(() => {});
-      }
+      // Save the exchange and award a point. Best-effort: a storage hiccup
+      // should never hide the tutor's answer.
+      const answeredAt = Date.now();
+      Promise.all([
+        saveChatMessage(user.uid, { content: textToSend, isUser: true, timestamp: answeredAt - 1, type: imageData ? 'image' : 'text' }),
+        saveChatMessage(user.uid, { content: data.response, isUser: false, timestamp: answeredAt, type: 'text' }),
+        awardPoint(user.uid),
+      ]).catch((err) => console.error('Could not save chat history:', err));
       
       const aiMessage: Message = {
         id: Date.now().toString() + '-ai',

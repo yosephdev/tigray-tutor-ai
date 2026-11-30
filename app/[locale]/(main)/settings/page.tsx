@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "@/components/LocaleLink";
+import { AppShell } from "@/components/layout/AppShell";
 import {
   Sun,
   Moon,
@@ -190,6 +191,7 @@ export default function SettingsPage() {
   };
 
   return (
+    <AppShell title="Settings">
     <div className="max-w-2xl mx-auto py-6 px-4 space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white">Settings</h1>
@@ -418,5 +420,6 @@ export default function SettingsPage() {
         </Button>
       </div>
     </div>
+    </AppShell>
   );
 }

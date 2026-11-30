@@ -1,9 +1,10 @@
-import { AppShell } from "@/components/layout/AppShell";
 import { Toaster } from "react-hot-toast";
 
+// Each page in this group renders its own <AppShell title="..."> (sidebar, header and
+// AuthGuard). Wrapping here as well drew the header twice.
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <AppShell>
+    <>
       {children}
       <Toaster
         position="bottom-right"
@@ -15,6 +16,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           },
         }}
       />
-    </AppShell>
+    </>
   );
 }

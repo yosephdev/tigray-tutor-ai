@@ -4,7 +4,7 @@ import { SignUpForm } from "@/components/auth/SignUpForm";
 import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
-  title: "Create Account – Tigray Tutor AI",
+  title: "Create Account",
   description:
     "Create your free Tigray Tutor AI account and start learning today.",
 };

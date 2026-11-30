@@ -1,8 +1,8 @@
 import { GoogleGenerativeAI, type GenerativeModel } from "@google/generative-ai";
 
 // .env.example documents GOOGLE_GEMINI_API_KEY; GEMINI_API_KEY is accepted for older deployments.
-const GEMINI_API_KEY = process.env.GOOGLE_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+const GEMINI_API_KEY = (process.env.GOOGLE_GEMINI_API_KEY || process.env.GEMINI_API_KEY)?.trim();
+const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || "gemini-flash-latest";
 
 const TUTOR_INSTRUCTIONS = `You are Tigray Tutor, a patient, encouraging tutor for students in Tigray (Grades 1-12), part of the Ternafit platform.
 - Reply in the language the student writes in. If they write in Tigrinya (ትግርኛ), reply in clear Tigrinya using Ge'ez script; if in English, reply in simple English.

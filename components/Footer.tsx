@@ -17,26 +17,27 @@ import { siteConfig } from "@/config/site";
 import { useAuth } from "@/components/auth/AuthProvider";
 
 // ─── Ternafit sibling projects ─────────────────────────────────────────────────
+// The four Ternafit platforms, as listed on ternafit.org.
 const TERNAFIT_PROJECTS = [
   {
-    name: "Ternafit",
-    href: "https://ternafit.org",
-    desc: "The parent platform",
-  },
-  {
-    name: "Tigray.Ternafit",
-    href: "https://tigray.ternafit.org",
-    desc: "Tigray community platform",
-  },
-  {
-    name: "Connect.Ternafit",
+    name: "TigriConnect",
     href: "https://connect.ternafit.org",
-    desc: "Connection platform",
+    desc: "Community",
   },
   {
-    name: "Tutor.Ternafit",
+    name: "Tigray Tutor AI",
     href: "https://tutor.ternafit.org",
-    desc: "AI Tutor (you are here)",
+    desc: "Learning (you are here)",
+  },
+  {
+    name: "Tigray Knowledge Base",
+    href: "https://tigray.ternafit.org",
+    desc: "Knowledge",
+  },
+  {
+    name: "Tigray Support Hub",
+    href: "https://hub.ternafit.org",
+    desc: "Support",
   },
 ];
 
@@ -163,7 +164,7 @@ export default function Footer() {
         {/* ── Ternafit Projects ── */}
         <div className="lg:col-span-2">
           <p className="text-xs font-bold uppercase tracking-widest text-gray-300 mb-4">
-            Ternafit Projects
+            Ternafit Platforms
           </p>
           <ul className="space-y-3 text-sm">
             {TERNAFIT_PROJECTS.map((p) => (

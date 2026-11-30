@@ -51,19 +51,20 @@ This is why plants are essential for all life on Earth! 🌿`,
 
   history: `History – ታሪኽ
 
-**The Battle of Adwa (1896)** was a landmark moment in African history.
+**The Kingdom of Aksum (ኣኽሱም)** was one of the great civilizations of the ancient world, centred in Tigray.
 
 Key facts:
-- Ethiopia defeated the Italian colonial forces on **March 1, 1896**
-- Emperor Menelik II led the Ethiopian forces
-- It became a symbol of African resistance to colonialism
-- Tigray warriors played a crucial role in the victory
+- It flourished from about the **1st to the 7th century CE**
+- Its Red Sea port of **Adulis** linked Tigray to trade with Rome, Arabia, and India
+- Aksum minted its **own gold, silver, and bronze coins**, which few ancient kingdoms did
+- The giant carved **stelae** still standing in Aksum are among the tallest monoliths ever raised
+- The **Ge'ez script** used to write Tigrinya today grew from this period
 
-The battle inspired independence movements across Africa and remains a source of national pride. 🏅`,
+A 3rd-century writer named Aksum as one of the four great kingdoms of the world, alongside Rome, Persia, and China. 🏛️`,
 
   default: `Hello! ሰላም! 👋 I'm your Tigray Tutor AI, powered by Gemini.
 
-I'm here to help you with the Ethiopian national curriculum for Grades 1–12. I can explain topics in **Tigrinya** or **English**.
+I'm here to help you with your school subjects from Grade 1 to Grade 12. I can explain topics in **Tigrinya** or **English**.
 
 You can ask me about:
 - 📐 **Mathematics** – algebra, geometry, calculus
@@ -83,7 +84,7 @@ function getSimulatedResponse(input: string): string {
   if (lower.includes("science") || lower.includes("ሳይንስ") || lower.includes("photo") || lower.includes("biology")) {
     return AI_RESPONSES.science;
   }
-  if (lower.includes("history") || lower.includes("ታሪኽ") || lower.includes("adwa") || lower.includes("menelik")) {
+  if (lower.includes("history") || lower.includes("ታሪኽ") || lower.includes("aksum") || lower.includes("axum") || lower.includes("ኣኽሱም")) {
     return AI_RESPONSES.history;
   }
   return AI_RESPONSES.default;
@@ -236,7 +237,7 @@ function PdfUploadModal({ onClose }: { onClose: () => void }) {
 const SUGGESTED = [
   "Explain the Pythagorean theorem",
   "What is photosynthesis? ሳይንስ",
-  "Tell me about the Battle of Adwa",
+  "Tell me about the Kingdom of Aksum",
   "Help me with Grade 10 Mathematics",
 ];
 

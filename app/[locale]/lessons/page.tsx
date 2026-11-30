@@ -47,8 +47,8 @@ const LESSONS: Lesson[] = [
   { id: "8", title: "Reading Comprehension", titleTi: "ምርዳእ ምንባብ", subject: "english", grade: 6, duration: "18 min", progress: 100, locked: false, description: "Improve reading speed and comprehension skills." },
   { id: "9", title: "Essay Writing", titleTi: "ምጽሓፍ ጽሑፍ", subject: "english", grade: 10, duration: "45 min", progress: 75, locked: false, description: "Structure, argumentation, and style in academic writing." },
   { id: "10", title: "Tigrinya Grammar", titleTi: "ሰዋስው ትግርኛ", subject: "tigrinya", grade: 5, duration: "22 min", progress: 90, locked: false, description: "Verb conjugation and sentence structure in Tigrinya." },
-  { id: "11", title: "The Battle of Adwa", titleTi: "ውግእ ዓድዋ", subject: "social-studies", grade: 8, duration: "26 min", progress: 0, locked: false, description: "Historical context and significance of Ethiopia's victory." },
-  { id: "12", title: "Ethiopian Constitution", titleTi: "ሕጊ ኢትዮጵያ", subject: "civics", grade: 11, duration: "35 min", progress: 0, locked: true, description: "Rights, responsibilities, and the structure of government." },
+  { id: "11", title: "The Kingdom of Aksum", titleTi: "መንግስቲ ኣኽሱም", subject: "social-studies", grade: 8, duration: "26 min", progress: 0, locked: false, description: "Trade, coins, and the great stelae of ancient Aksum in Tigray." },
+  { id: "12", title: "Rights and Responsibilities", titleTi: "መሰላትን ግቡኣትን", subject: "civics", grade: 11, duration: "35 min", progress: 0, locked: true, description: "Human rights, civic duties, and how communities make decisions together." },
 ];
 
 const SUBJECTS = [

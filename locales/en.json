@@ -2,7 +2,7 @@
   "landingPage": {
     "title": "Tigray Tutor AI",
     "subtitle": "AI-Powered Education for Tigrinya-Speaking Students",
-    "description": "An AI-powered educational platform designed for Tigrinya-speaking students, providing personalized tutoring aligned with the Ethiopian curriculum.",
+    "description": "An AI-powered educational platform designed for Tigrinya-speaking students, providing personalized tutoring for school subjects from Grade 1 to Grade 12.",
     "getStarted": "Get Started",
     "signIn": "Sign In",
     "continueLearning": "Go to Dashboard",
@@ -22,9 +22,9 @@
         "title": "AI-Powered Tutoring",
         "description": "Leverage the power of Google Gemini for intelligent, real-time responses and personalized learning paths."
       },
-      "ethiopianCurriculum": {
-        "title": "Ethiopian Curriculum Alignment",
-        "description": "Our content is tailored to local educational standards, ensuring relevance and preparing you for success."
+      "curriculum": {
+        "title": "Curriculum-Aligned Lessons",
+        "description": "Lessons follow the subjects and grade levels students in Tigray study, so every explanation is relevant to school."
       },
       "offlineFirst": {
         "title": "Offline-First Capability",

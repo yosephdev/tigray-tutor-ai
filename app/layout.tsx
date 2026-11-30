@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   description: "A bilingual, offline-ready AI learning platform for Tigray students, with lessons and study support for Grades 1-12.",
   applicationName: "Tigray Tutor AI",
-  keywords: ["Tigray", "Tigrinya", "ትግርኛ", "AI tutor", "education", "Ternafit", "offline learning", "Ethiopia curriculum"],
+  keywords: ["Tigray", "Tigrinya", "ትግርኛ", "AI tutor", "education", "Ternafit", "offline learning", "Tigray students", "Grades 1-12"],
   publisher: "Ternafit",
   openGraph: {
     type: "website", url: "/", siteName: "Tigray Tutor AI",

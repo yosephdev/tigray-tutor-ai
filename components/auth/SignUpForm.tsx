@@ -1,23 +1,34 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from './AuthProvider';
 import { toast } from 'react-hot-toast';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 export function SignUpForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { signUp, signInWithGoogle } = useAuth();
+  const { user, signUp, signInWithGoogle } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+  const locale = pathname.match(/^\/(en|ti)(?=\/|$)/)?.[1] ?? 'en';
+  // When this form is shown by AuthGuard on a protected page, stay on that page.
+  const goToApp = () => {
+    if (pathname.includes('/auth/')) router.push(`/${locale}/dashboard`);
+  };
+
+  // Covers the Google redirect flow and already-signed-in visitors on /auth pages.
+  useEffect(() => {
+    if (user && pathname.includes('/auth/')) router.replace(`/${locale}/dashboard`);
+  }, [user, pathname, locale, router]);
 
   const validateEmail = (email: string) => {
-    const re = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     return re.test(email);
   };
 
@@ -44,7 +55,7 @@ export function SignUpForm() {
     try {
       await signUp(email, password);
       toast.success('Account created successfully!');
-      router.push('/dashboard');
+      goToApp();
     } catch (error: any) {
       toast.error(error.message || 'Failed to create account');
     } finally {
@@ -54,9 +65,10 @@ export function SignUpForm() {
 
   const handleGoogleSignUp = async () => {
     try {
-      await signInWithGoogle();
+      const signedIn = await signInWithGoogle();
+      if (!signedIn) return;
       toast.success('Account created successfully with Google!');
-      router.push('/dashboard');
+      goToApp();
     } catch (error: any) {
       toast.error(error.message || 'Failed to sign up with Google');
     }
@@ -75,6 +87,7 @@ export function SignUpForm() {
             <Input
               id="email"
               type="email"
+              autoComplete="email"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -86,6 +99,7 @@ export function SignUpForm() {
             <Input
               id="password"
               type="password"
+              autoComplete="new-password"
               placeholder="At least 8 characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -97,6 +111,7 @@ export function SignUpForm() {
             <Input
               id="confirmPassword"
               type="password"
+              autoComplete="new-password"
               placeholder="Repeat your password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
@@ -117,7 +132,7 @@ export function SignUpForm() {
             </span>
           </div>
         </div>
-        <Button variant="outline" className="w-full border-emerald-900/15 hover:border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30" onClick={handleGoogleSignUp}>
+        <Button type="button" variant="outline" className="w-full border-emerald-900/15 hover:border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30" onClick={handleGoogleSignUp}>
           Sign up with Google
         </Button>
       </CardContent>

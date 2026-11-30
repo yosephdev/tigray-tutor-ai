@@ -31,11 +31,12 @@ const ORGANIZATION_JSON_LD = {
   "@type": "EducationalOrganization",
   name: "Tigray Tutor AI",
   alternateName: "Tutor.Ternafit",
+  areaServed: "Tigray",
   url: "https://tutor.ternafit.org",
   logo: "https://tutor.ternafit.org/pwa-512x512.png",
   description: "A bilingual, offline-ready AI learning platform for Tigray students, Grades 1-12.",
   inLanguage: ["en", "ti"],
-  parentOrganization: { "@type": "Organization", name: "Ternafit", url: "https://ternafit.org" },
+  parentOrganization: { "@type": "NGO", name: "Ternafit", url: "https://ternafit.org" },
 };
 
 const FEATURES = [
@@ -67,8 +68,15 @@ const FEATURES = [
   {
     icon: GraduationCap,
     title: "Part of Ternafit",
-    description: "The learning platform among Ternafit's four connected platforms for the Tigray community.",
+    description: "One of Ternafit's four platforms for Tigrayan communities, alongside TigriConnect, the Knowledge Base, and the Support Hub.",
   },
+];
+
+const TERNAFIT_PLATFORMS = [
+  { area: "Community", name: "TigriConnect", host: "connect.ternafit.org", role: "A meeting place for Tigrayans at home and across the diaspora." },
+  { area: "Learning", name: "Tigray Tutor AI", host: "tutor.ternafit.org", role: "AI-supported learning in Tigrinya and English.", current: true },
+  { area: "Knowledge", name: "Tigray Knowledge Base", host: "tigray.ternafit.org", role: "A searchable home for trusted information about Tigray." },
+  { area: "Support", name: "Tigray Support Hub", host: "hub.ternafit.org", role: "A global directory of diaspora organisations and practical help." },
 ];
 
 const STEPS = [
@@ -236,16 +244,22 @@ export default function LandingPage() {
               <div>
                 <p className="text-sm font-bold uppercase tracking-[.18em] text-emerald-300">One of four Ternafit platforms</p>
                 <h2 id="ecosystem-heading" className="mt-4 text-3xl font-black leading-tight sm:text-4xl">Learning connected to a wider mission</h2>
-                <p className="mt-5 max-w-xl text-lg leading-8 text-emerald-50/75">Tutor is the education platform in the Ternafit ecosystem, alongside the parent organisation, Tigray community platform, and Connect.</p>
+                <p className="mt-5 max-w-xl text-lg leading-8 text-emerald-50/75">Ternafit is a volunteer-led nonprofit building digital infrastructure for Tigrayan communities. Tigray Tutor AI is its learning platform, so students can keep learning when schools and classrooms are out of reach.</p>
+                <a href="https://ternafit.org" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-300 hover:text-emerald-200">
+                  About Ternafit <ArrowRight className="h-4 w-4" aria-hidden />
+                </a>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                {[["ternafit.org", "Ternafit", "Parent organisation"], ["tigray.ternafit.org", "Tigray.Ternafit", "Tigray community platform"], ["connect.ternafit.org", "Connect.Ternafit", "Connection platform"], ["tutor.ternafit.org", "Tutor.Ternafit", "AI learning platform"]].map(([href, name, role], index) => (
-                  <a key={href} href={`https://${href}`} aria-current={index === 3 ? "page" : undefined} className={`group flex min-h-40 flex-col justify-between rounded-2xl border p-5 transition hover:-translate-y-1 ${index === 3 ? "border-emerald-300/60 bg-emerald-400/15" : "border-white/15 bg-white/[.07] hover:border-white/30 hover:bg-white/10"}`}>
-                    <span className={`grid h-9 w-9 place-items-center rounded-full text-sm font-black ${index === 3 ? "bg-emerald-300 text-emerald-950" : "bg-white/10 text-white"}`}>0{index + 1}</span>
+                {TERNAFIT_PLATFORMS.map(({ area, name, host, role, current }, index) => (
+                  <a key={host} href={`https://${host}`} aria-current={current ? "page" : undefined} className={`group flex min-h-44 flex-col justify-between rounded-2xl border p-5 transition hover:-translate-y-1 ${current ? "border-emerald-300/60 bg-emerald-400/15" : "border-white/15 bg-white/[.07] hover:border-white/30 hover:bg-white/10"}`}>
+                    <span className="flex items-center justify-between">
+                      <span className={`grid h-9 w-9 place-items-center rounded-full text-sm font-black ${current ? "bg-emerald-300 text-emerald-950" : "bg-white/10 text-white"}`}>0{index + 1}</span>
+                      <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-200/70">{current ? "You are here" : area}</span>
+                    </span>
                     <span>
                       <span className="block font-bold text-white">{name}</span>
-                      <span className="mt-1 block text-sm text-emerald-50/60">{role}</span>
-                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">{href}<ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden /></span>
+                      <span className="mt-1 block text-sm leading-6 text-emerald-50/70">{role}</span>
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">{host}<ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden /></span>
                     </span>
                   </a>
                 ))}

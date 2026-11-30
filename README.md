@@ -11,13 +11,13 @@
 
 ---
 
-Tigray Tutor is an AI-powered educational platform designed specifically for Tigrinya-speaking students, providing personalized tutoring aligned with the Ethiopian curriculum.
+Tigray Tutor is an AI-powered educational platform designed specifically for Tigrinya-speaking students, providing personalized tutoring for school subjects from Grade 1 to Grade 12. It is one of the four Ternafit platforms.
 
 ## 🌟 Features
 
 - **Primary interface in Tigrinya language**
 - **AI-powered tutoring system using Google Gemini AI**
-- **Ethiopian curriculum alignment**
+- **Curriculum-aligned lessons for Grades 1-12**
 - **Offline-first capabilities** (In Development)
 - **Tigrinya-English translation**
 - **Voice interaction support** (Future)

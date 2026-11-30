@@ -5,7 +5,8 @@ import { AuthProvider } from "@/components/auth/AuthProvider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
 export const metadata = {
-  title: "Admin Dashboard - Tigray Tutor AI",
+  title: "Admin Dashboard",
+  robots: { index: false },
   description: "Admin dashboard for Tigray Tutor AI platform management",
 };
 

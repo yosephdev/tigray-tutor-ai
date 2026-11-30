@@ -1,34 +1,28 @@
-import { getAdminDatabase } from './firebase-admin';
+import { getAdminDb } from "./firebase-admin";
 
+export interface StoredChatMessage {
+  content: string;
+  isUser: boolean;
+  timestamp: number;
+  type: "text" | "image";
+}
+
+// Chat history lives in Firestore at users/{uid}/messages. (The project has no
+// Realtime Database URL configured, so the old RTDB storage always failed.)
 class ChatService {
-  private getDb() {
-    return getAdminDatabase();
+  private messages(userId: string) {
+    return getAdminDb().collection("users").doc(userId).collection("messages");
   }
 
-  async saveMessage(userId: string, message: any) {
-    try {
-      const db = this.getDb();
-      const messagesRef = db.ref(`chats/${userId}/messages`);
-      const newMessageRef = messagesRef.push();
-      await newMessageRef.set(message);
-      console.log('Message saved successfully');
-    } catch (error) {
-      console.error('Error saving message:', error);
-      throw new Error('Could not save message');
-    }
+  async saveMessage(userId: string, message: StoredChatMessage) {
+    await this.messages(userId).add(message);
   }
 
-  async getMessages(userId: string) {
-    try {
-      const db = this.getDb();
-      const messagesRef = db.ref(`chats/${userId}/messages`);
-      const snapshot = await messagesRef.once('value');
-      const messages = snapshot.val();
-      return messages ? Object.keys(messages).map(key => ({ id: key, ...messages[key] })) : [];
-    } catch (error) {
-      console.error('Error fetching messages:', error);
-      throw new Error('Could not fetch messages');
-    }
+  async getMessages(userId: string, limit = 100) {
+    const snapshot = await this.messages(userId).orderBy("timestamp", "desc").limit(limit).get();
+    return snapshot.docs
+      .map((doc) => ({ id: doc.id, ...(doc.data() as StoredChatMessage) }))
+      .reverse();
   }
 }
 

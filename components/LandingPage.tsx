@@ -112,11 +112,11 @@ export function LandingPage() {
           <Card className="card-hover">
             <CardHeader>
               <BookOpen className="h-12 w-12 text-primary mb-4" />
-              <CardTitle>{t('features.ethiopianCurriculum.title')}</CardTitle>
+              <CardTitle>{t('features.curriculum.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <CardDescription>
-                {t('features.ethiopianCurriculum.description')}
+                {t('features.curriculum.description')}
               </CardDescription>
             </CardContent>
           </Card>

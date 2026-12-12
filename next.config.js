@@ -1,11 +1,9 @@
 /** @type {import('next').NextConfig} */
-const withPWA = require('next-pwa')({
-  dest: 'public',
+const withSerwist = require('@serwist/next').default({
+  swSrc: 'worker/index.ts',
+  swDest: 'public/sw.js',
   disable: process.env.NODE_ENV === 'development',
-  fallbacks: {
-    // Routes are locale-prefixed; precache the concrete page rather than a redirect.
-    document: '/en/offline',
-  },
+  additionalPrecacheEntries: [{ url: '/en/offline', revision: 'offline-v1' }],
 });
 
 const withNextIntl = require('next-intl/plugin')('./i18n.ts');
@@ -20,11 +18,8 @@ const securityHeaders = [
 ];
 
 module.exports = withNextIntl(
-  withPWA({
+  withSerwist({
     poweredByHeader: false,
-    eslint: {
-      ignoreDuringBuilds: true,
-    },
     async headers() {
       return [{ source: '/:path*', headers: securityHeaders }];
     },

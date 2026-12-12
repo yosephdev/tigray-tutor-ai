@@ -8,7 +8,7 @@ Tigray Tutor application now has **production-ready offline functionality** - no
 
 ### 1. **PWA Infrastructure** ✓
 
-- next-pwa with Workbox integration
+- Serwist integration for Next.js
 - Service worker with intelligent caching
 - PWA manifest for installability
 - Multiple caching strategies (Network First, Cache First, Stale While Revalidate)
@@ -58,19 +58,9 @@ Tigray Tutor application now has **production-ready offline functionality** - no
 - Auto-reconnect detection
 - Helpful offline tips
 
-## 📦 New Dependencies Installed
+## 📦 PWA Dependencies
 
-```json
-{
-  "next-pwa": "^latest",
-  "workbox-window": "^latest",
-  "workbox-precaching": "^latest",
-  "workbox-routing": "^latest",
-  "workbox-strategies": "^latest",
-  "workbox-cacheable-response": "^latest",
-  "workbox-expiration": "^latest"
-}
-```
+The Next.js integration uses `@serwist/next`, and the custom service worker uses `serwist`.
 
 ## 📁 Files Created
 

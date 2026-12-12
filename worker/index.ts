@@ -9,33 +9,23 @@
  * - Network-first with fallback to cache
  */
 
-import { clientsClaim } from "workbox-core";
-import { ExpirationPlugin } from "workbox-expiration";
 import {
-  precacheAndRoute,
-  cleanupOutdatedCaches,
-  createHandlerBoundToURL,
-} from "workbox-precaching";
-import { registerRoute, NavigationRoute } from "workbox-routing";
-import {
-  StaleWhileRevalidate,
   CacheFirst,
+  CacheableResponsePlugin,
+  ExpirationPlugin,
   NetworkFirst,
-  NetworkOnly,
-} from "workbox-strategies";
-import { CacheableResponsePlugin } from "workbox-cacheable-response";
+  Serwist,
+  type PrecacheEntry,
+  type SerwistGlobalConfig,
+} from "serwist";
+
+declare global {
+  interface WorkerGlobalScope extends SerwistGlobalConfig {
+    __SW_MANIFEST: (PrecacheEntry | string)[] | undefined;
+  }
+}
 
 declare const self: ServiceWorkerGlobalScope;
-
-// Take control of all pages immediately
-clientsClaim();
-self.skipWaiting();
-
-// Clean up old caches
-cleanupOutdatedCaches();
-
-// Precache all build assets
-precacheAndRoute(self.__WB_MANIFEST);
 
 // Cache name constants
 const LESSON_CACHE = "tigray-tutor-lessons-v1";
@@ -43,15 +33,24 @@ const EXERCISE_CACHE = "tigray-tutor-exercises-v1";
 const PROGRESS_CACHE = "tigray-tutor-progress-v1";
 const OFFLINE_QUEUE = "tigray-tutor-offline-queue-v1";
 
-// App Shell - Cache first for instant loading
-const appShellHandler = createHandlerBoundToURL("/dashboard");
-const navigationRoute = new NavigationRoute(appShellHandler, {
-  denylist: [/^\/_/, /\/[^/?]+\.[^/]+$/],
+const serwist = new Serwist({
+  precacheEntries: self.__SW_MANIFEST,
+  skipWaiting: true,
+  clientsClaim: true,
+  fallbacks: {
+    entries: [
+      {
+        url: "/en/offline",
+        matcher({ request }) {
+          return request.destination === "document";
+        },
+      },
+    ],
+  },
 });
-registerRoute(navigationRoute);
 
 // Lesson content - Network first with long-term cache fallback
-registerRoute(
+serwist.registerCapture(
   ({ url }) => url.pathname.startsWith("/api/lessons"),
   new NetworkFirst({
     cacheName: LESSON_CACHE,
@@ -67,7 +66,7 @@ registerRoute(
 );
 
 // Exercise data - Cache first for instant access
-registerRoute(
+serwist.registerCapture(
   ({ url }) => url.pathname.startsWith("/api/exercises"),
   new CacheFirst({
     cacheName: EXERCISE_CACHE,
@@ -83,7 +82,7 @@ registerRoute(
 );
 
 // User progress - Network first with cache fallback
-registerRoute(
+serwist.registerCapture(
   ({ url }) => url.pathname.startsWith("/api/progress"),
   new NetworkFirst({
     cacheName: PROGRESS_CACHE,
@@ -313,5 +312,7 @@ self.addEventListener("message", (event) => {
     );
   }
 });
+
+serwist.addEventListeners();
 
 console.log("Tigray Tutor Service Worker loaded and ready!");

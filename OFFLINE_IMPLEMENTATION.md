@@ -295,7 +295,7 @@ Edit `/public/offline.html` with your branding
 - [Service Workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
 - [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
 - [Background Sync](https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API)
-- [next-pwa](https://github.com/shadowwalker/next-pwa)
+- [Serwist](https://serwist.pages.dev/)
 
 ---
 

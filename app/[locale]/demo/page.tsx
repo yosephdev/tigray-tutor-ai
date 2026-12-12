@@ -131,9 +131,22 @@ function MessageBubble({ msg }: { msg: Message }) {
             : "bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-800 dark:text-gray-100 rounded-bl-none"
         }`}
       >
-        {msg.content}
+        {renderBold(msg.content)}
       </div>
     </div>
+  );
+}
+
+// The canned demo answers use **bold** markdown; show it as bold, not asterisks.
+function renderBold(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
+      <strong key={i} className="font-semibold">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
   );
 }
 

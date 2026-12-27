@@ -231,7 +231,7 @@ export default function Footer() {
       <div className="border-t border-gray-800">
         <div className="container mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
           <p className="text-gray-400 text-center md:text-left text-xs">
-            © {new Date().getFullYear()}{" "}
+            © {Math.max(2027, new Date().getFullYear())}{" "}
             <span className="text-gray-400 font-medium">{siteConfig.name}</span> by{" "}
             <a
               href="https://ternafit.org"

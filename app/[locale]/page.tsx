@@ -68,7 +68,7 @@ const FEATURES = [
   {
     icon: GraduationCap,
     title: "Part of Ternafit",
-    description: "One of Ternafit's four platforms for Tigrayan communities, alongside TigriConnect, the Knowledge Base, and the Support Hub.",
+    description: "One of Ternafit's five platforms for Tigrayan communities, alongside TigriConnect, the Knowledge Base, the Support Hub, and Fithi.",
   },
 ];
 
@@ -77,6 +77,7 @@ const TERNAFIT_PLATFORMS = [
   { area: "Learning", name: "Tigray Tutor AI", host: "tutor.ternafit.org", role: "AI-supported learning in Tigrinya and English.", current: true },
   { area: "Knowledge", name: "Tigray Knowledge Base", host: "tigray.ternafit.org", role: "A searchable home for trusted information about Tigray." },
   { area: "Support", name: "Tigray Support Hub", host: "hub.ternafit.org", role: "A global directory of diaspora organisations and practical help." },
+  { area: "Justice", name: "Fithi", host: "justice.ternafit.org", role: "Sourced reports, help contacts, campaigns and a memorial for people in Tigray and the diaspora." },
 ];
 
 const STEPS = [
@@ -242,7 +243,7 @@ export default function LandingPage() {
             <div aria-hidden className="absolute -bottom-40 -left-24 h-80 w-80 rounded-full bg-amber-300/10 blur-3xl" />
             <div className="relative grid gap-12 lg:grid-cols-[.82fr_1.18fr] lg:items-center">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[.18em] text-emerald-300">One of four Ternafit platforms</p>
+                <p className="text-sm font-bold uppercase tracking-[.18em] text-emerald-300">One of five Ternafit platforms</p>
                 <h2 id="ecosystem-heading" className="mt-4 text-3xl font-black leading-tight sm:text-4xl">Learning connected to a wider mission</h2>
                 <p className="mt-5 max-w-xl text-lg leading-8 text-emerald-50/75">Ternafit is a volunteer-led nonprofit building digital infrastructure for Tigrayan communities. Tigray Tutor AI is its learning platform, so students can keep learning when schools and classrooms are out of reach.</p>
                 <a href="https://ternafit.org" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-300 hover:text-emerald-200">
@@ -251,7 +252,7 @@ export default function LandingPage() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {TERNAFIT_PLATFORMS.map(({ area, name, host, role, current }, index) => (
-                  <a key={host} href={`https://${host}`} aria-current={current ? "page" : undefined} className={`group flex min-h-44 flex-col justify-between rounded-2xl border p-5 transition hover:-translate-y-1 ${current ? "border-emerald-300/60 bg-emerald-400/15" : "border-white/15 bg-white/[.07] hover:border-white/30 hover:bg-white/10"}`}>
+                  <a key={host} href={`https://${host}`} aria-current={current ? "page" : undefined} className={`group flex min-h-44 flex-col justify-between rounded-2xl border p-5 sm:last:col-span-2 transition hover:-translate-y-1 ${current ? "border-emerald-300/60 bg-emerald-400/15" : "border-white/15 bg-white/[.07] hover:border-white/30 hover:bg-white/10"}`}>
                     <span className="flex items-center justify-between">
                       <span className={`grid h-9 w-9 place-items-center rounded-full text-sm font-black ${current ? "bg-emerald-300 text-emerald-950" : "bg-white/10 text-white"}`}>0{index + 1}</span>
                       <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-200/70">{current ? "You are here" : area}</span>

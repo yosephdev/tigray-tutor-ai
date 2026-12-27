@@ -17,7 +17,7 @@ import { siteConfig } from "@/config/site";
 import { useAuth } from "@/components/auth/AuthProvider";
 
 // ─── Ternafit sibling projects ─────────────────────────────────────────────────
-// The four Ternafit platforms, as listed on ternafit.org.
+// The five Ternafit platforms, as listed on ternafit.org.
 const TERNAFIT_PROJECTS = [
   {
     name: "TigriConnect",
@@ -38,6 +38,11 @@ const TERNAFIT_PROJECTS = [
     name: "Tigray Support Hub",
     href: "https://hub.ternafit.org",
     desc: "Support",
+  },
+  {
+    name: "Fithi",
+    href: "https://justice.ternafit.org",
+    desc: "Justice",
   },
 ];
 
